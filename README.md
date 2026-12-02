@@ -39,5 +39,7 @@ Dann <http://localhost:8000> öffnen. Für die Nutzung auf dem Handy kann der Or
 ## Quellen
 Signalbilder und Regeln: Signalisationsverordnung (SSV, SR 741.21) und Verkehrsregelnverordnung (VRV, SR 741.11), Stand 1. Juli 2026, von fedlex.admin.ch. Amtliche Erlasse sind nach Art. 5 URG nicht urheberrechtlich geschützt. Die Bilder in `img/signs/` wurden aus Anhang 2 der SSV ausgeschnitten, die Daten stehen in `js/signdata.js`.
 
+Schrift: [Inter](https://github.com/rsms/inter) (SIL Open Font License 1.1), lokal in `fonts/`. Symbole: [Lucide](https://lucide.dev) (ISC-Lizenz), in `js/icons.js`.
+
 ## Hinweis
 Inoffizielles Lernhilfsmittel. Die Inhalte beruhen auf dem Schweizer Strassenverkehrsrecht (SVG, VRV, SSV, VZV). Verbindlich sind die aktuellen Gesetzestexte auf fedlex.admin.ch und die Angaben des kantonalen Strassenverkehrsamts. Die offiziellen Prüfungsfragen sind nicht öffentlich. Die Fragen hier sind eigene Übungsfragen im gleichen Stil.

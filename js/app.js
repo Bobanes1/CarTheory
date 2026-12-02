@@ -24,7 +24,21 @@
 
   // ---------- Farbschema (Auto / Hell / Dunkel) ----------
   const THEME_KEY = 'cartheory.theme';
-  const THEMES = { auto: '🌓 Auto', light: '☀️ Hell', dark: '🌙 Dunkel' };
+  const THEMES = { auto: 'Auto', light: 'Hell', dark: 'Dunkel' };
+  const THEME_IC = { auto: 'smartphone', light: 'sun', dark: 'moon' };
+  const icon = window.icon;
+  // Symbole und Farben für Kapitel und Signalgruppen
+  const CAT_IC = { ausweis: ['id-card', 'blue'], grund: ['compass', 'violet'], tempo: ['gauge', 'amber'], vortritt: ['split', 'red'],
+    signale: ['traffic-cone', 'amber'], ueberholen: ['arrow-left-right', 'blue'], parkieren: ['circle-parking', 'blue'], autobahn: ['route', 'green'],
+    alkohol: ['wine', 'violet'], licht: ['snowflake', 'blue'], fahrzeug: ['car', 'green'], partner: ['bike', 'green'], unfall: ['siren', 'red'], massnahmen: ['scale', 'violet'] };
+  const GRP_IC = { '1': ['triangle-alert', 'red'], '2': ['ban', 'red'], '3': ['triangle', 'amber'], '4': ['info', 'blue'], '5': ['square-plus', 'violet'], '6': ['route', 'green'], '7': ['construction', 'amber'] };
+  const chip = (ic, tone, size) => `<span class="ic-chip t-${tone} ${size || ''}">${icon(ic)}</span>`;
+  const catChip = (id, size) => { const x = CAT_IC[id] || ['book-open', 'red']; return chip(x[0], x[1], size); };
+  const catIc = (id) => icon((CAT_IC[id] || ['book-open'])[0]);
+  const grpChip = (id, size) => { const x = GRP_IC[id] || ['signpost', 'red']; return chip(x[0], x[1], size); };
+  const grpIc = (id) => icon((GRP_IC[id] || ['search'])[0]);
+  const CHEV = `<span class="chev">${icon('chevron-right')}</span>`;
+  document.querySelectorAll('[data-ic]').forEach(el => { el.innerHTML = icon(el.dataset.ic); });
   function getTheme() { try { const t = localStorage.getItem(THEME_KEY); return THEMES[t] ? t : 'auto'; } catch (e) { return 'auto'; } }
   function applyTheme(t) {
     const root = document.documentElement;
@@ -32,9 +46,9 @@
     try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignorieren */ }
     const dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#9e1c13' : '#d52b1e');
+    if (meta) meta.setAttribute('content', dark ? '#0b0e16' : '#f3f4f8');
     const btn = document.getElementById('themeBtn');
-    if (btn) { btn.textContent = THEMES[t]; btn.title = 'Farbschema: ' + THEMES[t].slice(3) + ' (tippen zum Wechseln)'; }
+    if (btn) { btn.innerHTML = icon(THEME_IC[t]); btn.title = 'Farbschema: ' + THEMES[t] + ' (tippen zum Wechseln)'; }
   }
   function cycleTheme() { const order = ['auto', 'light', 'dark']; applyTheme(order[(order.indexOf(getTheme()) + 1) % 3]); }
   applyTheme(getTheme());
@@ -98,18 +112,19 @@
       <section class="hero card">
         ${ring(pct, 'gemeistert')}
         <div>
-          <h2>Grüezi! 👋</h2>
-          <p>Bereite dich auf die <b>Basistheorieprüfung Kat. B</b> vor.</p>
-          <p class="muted">${seen} von ${total} Fragen beantwortet · ${m} gemeistert</p>
+          <span class="eyebrow" style="color:rgba(255,255,255,.65)">Basistheorie Kat. B</span>
+          <h2>Grüezi!</h2>
+          <p class="muted">Lerne Schritt für Schritt für deine Theorieprüfung.</p>
+          <div class="stats"><span class="stat-pill"><b>${seen}</b>/${total} beantwortet</span><span class="stat-pill"><b>${m}</b> gemeistert</span></div>
         </div>
       </section>
       <div class="grid2">
-        <a class="tile primary" href="#/pruefung"><span class="ti">📝</span><b>Prüfung simulieren</b><small>50 Fragen · 45 Min.</small></a>
-        <a class="tile" href="#/ueben/mix"><span class="ti">🎯</span><b>Schnell üben</b><small>15 gemischte Fragen</small></a>
-        <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler"><span class="ti">🔁</span><b>Fehler wiederholen</b><small>${wrong} offene Fehler</small></a>
-        <a class="tile" href="#/signale"><span class="ti">🚸</span><b>Alle Signale</b><small>${Signs.list.length} offizielle Signale</small></a>
+        <a class="tile primary" href="#/pruefung">${chip('file-check', 'red')}<b>Prüfung simulieren</b><small>50 Fragen · 45 Min.</small></a>
+        <a class="tile" href="#/ueben/mix">${chip('target', 'blue')}<b>Schnell üben</b><small>15 gemischte Fragen</small></a>
+        <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler">${chip('rotate-ccw', 'amber')}<b>Fehler wiederholen</b><small>${wrong} offene Fehler</small></a>
+        <a class="tile" href="#/signale">${chip('signpost', 'green')}<b>Alle Signale</b><small>${Signs.list.length} offizielle Signale</small></a>
       </div>
-      ${nextCat ? `<a class="card next" href="#/lernen/${nextCat.id}"><span>${nextCat.icon}</span><div><small class="muted">Weiterlernen</small><b>${nextCat.title}</b></div><span class="chev">›</span></a>` : `<div class="card next"><span>🎓</span><div><b>Alle Kapitel gelesen!</b><small class="muted">Jetzt fleissig Prüfungen simulieren.</small></div></div>`}
+      ${nextCat ? `<a class="card next" href="#/lernen/${nextCat.id}">${catChip(nextCat.id)}<div><span class="eyebrow">Weiterlernen</span><b>${nextCat.title}</b></div>${CHEV}</a>` : `<div class="card next">${chip('graduation-cap', 'green')}<div><b>Alle Kapitel gelesen!</b><small class="muted">Jetzt fleissig Prüfungen simulieren.</small></div></div>`}
       <section class="card">
         <h3>Prüfungssimulationen</h3>
         ${lastExam ? `<p>Letzte Simulation: <b class="${lastExam.passed ? 'ok' : 'bad'}">${lastExam.points}/${EXAM.maxPoints} Punkte, ${lastExam.passed ? 'bestanden' : 'nicht bestanden'}</b></p>
@@ -118,7 +133,7 @@
       </section>
       <section class="card">
         <h3>Fortschritt nach Kapitel</h3>
-        ${CATS.map(c => { const p = catProgress(c.id); return `<a class="bar-row" href="#/lernen/${c.id}"><span>${c.icon} ${c.title}</span><span class="bar"><i style="width:${p.pct}%"></i></span><span class="muted small">${p.mastered}/${p.total}</span></a>`; }).join('')}
+        ${CATS.map(c => { const p = catProgress(c.id); return `<a class="bar-row" href="#/lernen/${c.id}">${catChip(c.id, 'sm')}<span>${c.title}</span><span class="bar"><i style="width:${p.pct}%"></i></span><span class="muted small">${p.mastered}/${p.total}</span></a>`; }).join('')}
       </section>`;
   }
 
@@ -136,12 +151,12 @@
   function viewLearn() {
     app.innerHTML = `<h2 class="page-title">Lernen</h2>
       <p class="muted">Lies die Kapitel und übe danach die passenden Fragen. Tippe auf ein Signal in einer Lektion, um seine Erklärung zu sehen.</p>
-      <a class="card next" href="#/signale"><span>🚸</span><div><small class="muted">Nachschlagen</small><b>Alle ${Signs.list.length} Signale & Markierungen</b></div><span class="chev">›</span></a>
+      <a class="card next" href="#/signale">${chip('signpost', 'green')}<div><span class="eyebrow">Nachschlagen</span><b>Alle ${Signs.list.length} Signale & Markierungen</b></div>${CHEV}</a>
       <div class="list">${CATS.map(c => {
         const p = catProgress(c.id);
-        return `<a class="list-item" href="#/lernen/${c.id}"><span class="li-icon">${c.icon}</span>
+        return `<a class="list-item" href="#/lernen/${c.id}">${catChip(c.id)}
           <span class="li-body"><b>${c.title}</b><small class="muted">${p.total} Fragen · ${p.pct}% gemeistert</small></span>
-          ${state.read[c.id] ? '<span class="badge ok">✓ gelesen</span>' : '<span class="chev">›</span>'}</a>`;
+          ${state.read[c.id] ? `<span class="badge ok">${icon('check')} gelesen</span>` : CHEV}</a>`;
       }).join('')}</div>`;
   }
 
@@ -151,13 +166,13 @@
     const idx = CATS.indexOf(c);
     const next = CATS[idx + 1];
     const prev = CATS[idx - 1];
-    app.innerHTML = `<a class="back" href="#/lernen">‹ Alle Kapitel</a>
-      <article class="card lesson"><h2>${c.icon} ${c.title}</h2>${window.LESSONS[id]}</article>
+    app.innerHTML = `<a class="back" href="#/lernen">${icon('chevron-left')} Alle Kapitel</a>
+      <article class="card lesson"><div class="lesson-head">${catChip(id, 'lg')}<div><span class="eyebrow">Kapitel ${idx + 1} von ${CATS.length}</span><h2>${c.title}</h2></div></div>${window.LESSONS[id]}</article>
       <div class="actions">
-        <button class="btn ${state.read[id] ? 'ghost' : ''}" id="markRead">${state.read[id] ? '✓ Gelesen' : 'Als gelesen markieren'}</button>
+        <button class="btn ${state.read[id] ? 'ghost' : ''}" id="markRead">${state.read[id] ? icon('check') + ' Gelesen' : 'Als gelesen markieren'}</button>
         <a class="btn primary" href="#/ueben/${id}">Fragen üben (${catProgress(id).total})</a>
       </div>
-      <div class="pager">${prev ? `<a href="#/lernen/${prev.id}">‹ ${prev.title}</a>` : '<span></span>'}${next ? `<a href="#/lernen/${next.id}">${next.title} ›</a>` : ''}</div>`;
+      <div class="pager">${prev ? `<a href="#/lernen/${prev.id}">‹ ${prev.title}</a>` : '<span></span>'}${next ? `<a href="#/lernen/${next.id}" style="text-align:right">${next.title} ›</a>` : ''}</div>`;
     bindSignFigures(app);
     $('#markRead').onclick = () => { state.read[id] = !state.read[id]; save(); viewLesson(id); };
     window.scrollTo(0, 0);
@@ -173,10 +188,10 @@
     const known = Signs.quizzable().filter(s => (state.signs[s.n] || 0) > 0).length;
     app.innerHTML = `<h2 class="page-title">Signale & Markierungen</h2>
       <p class="muted">Alle <b>${Signs.list.length}</b> offiziellen Signale, Zusatztafeln, Markierungen und Leiteinrichtungen der Schweiz (Signalisationsverordnung SSV). Tippe ein Signal an für die Erklärung.</p>
-      <div class="actions"><a class="btn primary" href="#/signalquiz/${signFilter.g}">🎴 Signal-Quiz${signFilter.g !== 'alle' ? ' (diese Gruppe)' : ''}</a><span class="muted small">${known} von ${Signs.quizzable().length} schon richtig erkannt</span></div>
-      <input type="search" id="signSearch" class="search" placeholder="Suchen, z. B. «Parkieren» oder «2.49»" value="${esc(signFilter.q)}" aria-label="Signale durchsuchen">
-      <div class="chips" role="tablist">${[{ id: 'alle', title: 'Alle', icon: '🔎' }].concat(G).map(g =>
-        `<button class="chip ${signFilter.g === g.id ? 'active' : ''}" data-g="${g.id}">${g.icon} ${g.title}</button>`).join('')}</div>
+      <div class="actions"><a class="btn primary" style="flex:none" href="#/signalquiz/${signFilter.g}">${icon('sparkles')} Signal-Quiz${signFilter.g !== 'alle' ? ' (diese Gruppe)' : ''}</a><span class="muted small">${known} von ${Signs.quizzable().length} schon richtig erkannt</span></div>
+      <div class="search-wrap">${icon('search')}<input type="search" id="signSearch" class="search" placeholder="Suchen, z. B. «Parkieren» oder «2.49»" value="${esc(signFilter.q)}" aria-label="Signale durchsuchen"></div>
+      <div class="chips" role="tablist">${[{ id: 'alle', title: 'Alle' }].concat(G).map(g =>
+        `<button class="chip ${signFilter.g === g.id ? 'active' : ''}" data-g="${g.id}">${g.id === 'alle' ? icon('layers') : grpIc(g.id)} ${g.title}</button>`).join('')}</div>
       <div id="signList"></div>
       <p class="small muted">Quelle: Signalisationsverordnung (SSV, SR 741.21), Anhang 2. «Beispiel» bedeutet: Die Abbildung zeigt eine mögliche Ausführung.</p>`;
     const list = $('#signList');
@@ -188,7 +203,7 @@
         const items = Signs.list.filter(s => s.g === g.id && (!q || norm(s.name + ' ' + s.n + ' ' + (s.d || '')).includes(q)));
         if (!items.length) return;
         count += items.length;
-        html += `<h3>${g.icon} ${g.title} <span class="muted small">(${items.length})</span></h3>
+        html += `<div class="grp-head">${grpChip(g.id, 'sm')}<h3>${g.title} <span class="muted small">(${items.length})</span></h3></div>
           ${q ? '' : `<p class="small muted">${g.info}</p>`}
           <div class="sign-grid">${items.map(s => `<button class="sign-card ${(state.signs[s.n] || 0) > 0 ? 'learned' : ''}" data-n="${s.n}">
             <span class="sign">${Signs.img(s.n)}</span><span class="sign-no">${s.n}</span><span class="sign-name">${esc(s.name)}</span></button>`).join('')}</div>`;
@@ -207,7 +222,7 @@
     const g = Signs.GROUPS.find(x => x.id === s.g);
     const shared = Signs.imgCount[s.img] > 1;
     modal(`<div class="sign big">${Signs.img(n)}</div>
-      <p class="muted small">${g ? g.icon + ' ' + g.title : ''} · Nr. ${s.n}${s.ex ? ' · Beispiel' : ''}</p>
+      <p class="muted small">${g ? g.title : ''} · Nr. ${s.n}${s.ex ? ' · Beispiel' : ''}</p>
       <h3>${esc(s.name)}</h3>
       ${s.d ? `<p>${esc(s.d)}</p>` : '<p class="muted">Der Name erklärt die Bedeutung. Dieses Signal ist für die Basistheorie weniger wichtig.</p>'}
       ${shared ? `<p class="small muted">Die Abbildung zeigt mehrere Markierungen; die Nummern stehen im Bild.</p>` : ''}`);
@@ -239,7 +254,7 @@
     const back = `#/signale${g ? '/' + g.id : ''}`;
     const render = () => {
       if (i >= total) {
-        app.innerHTML = `<div class="card center"><h2>Signal-Quiz beendet</h2><p class="big-score">${score} / ${total}</p>
+        app.innerHTML = `<div class="card center">${chip('trophy', 'amber', 'lg')}<h2>Signal-Quiz beendet</h2><p class="big-score">${score} / ${total}</p>
           <div class="actions"><a class="btn" href="${back}">Zur Übersicht</a><button class="btn primary" id="again">Nochmals</button></div></div>`;
         $('#again').onclick = () => viewSignQuiz(group);
         return;
@@ -250,7 +265,7 @@
       const picked = [];
       for (const o of others) { if (!picked.some(p => p.name === o.name)) picked.push(o); if (picked.length === 2) break; }
       const opts = shuffle([s, ...picked]);
-      app.innerHTML = `<div class="quiz-top"><a class="back" href="${back}">‹ Abbrechen</a><span class="muted">${i + 1} / ${total}${g ? ' · ' + g.title : ''}</span></div>
+      app.innerHTML = `<div class="quiz-top"><a class="back" href="${back}">${icon('x')} Abbrechen</a><span class="muted">${i + 1} / ${total}${g ? ' · ' + g.title : ''}</span></div>
         <div class="card"><div class="sign big">${Signs.img(s.n)}</div><p class="q-text center">Wie heisst ${s.g === '6' ? 'diese Markierung' : 'dieses Signal'}?</p>
         <div class="opts">${opts.map(o => `<button class="opt" data-n="${o.n}"><span class="opt-txt">${esc(o.name)}</span></button>`).join('')}</div>
         <div id="fb"></div></div>`;
@@ -273,13 +288,13 @@
     app.innerHTML = `<h2 class="page-title">Üben</h2>
       <p class="muted">Im Übungsmodus siehst du nach jeder Frage sofort die Lösung mit Erklärung.</p>
       <div class="grid2">
-        <a class="tile primary" href="#/ueben/mix"><span class="ti">🎯</span><b>Gemischt</b><small>15 Fragen, Schwächen zuerst</small></a>
-        <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler"><span class="ti">🔁</span><b>Fehlerfragen</b><small>${wrong} offen</small></a>
-        <a class="tile" href="#/ueben/neu"><span class="ti">✨</span><b>Neue Fragen</b><small>${unseen} noch nie beantwortet</small></a>
-        <a class="tile" href="#/ueben/alle"><span class="ti">📚</span><b>Alle Fragen</b><small>${QS.length} Fragen, zufällig</small></a>
+        <a class="tile primary" href="#/ueben/mix">${chip('target', 'red')}<b>Gemischt</b><small>15 Fragen, Schwächen zuerst</small></a>
+        <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler">${chip('rotate-ccw', 'amber')}<b>Fehlerfragen</b><small>${wrong} offen</small></a>
+        <a class="tile" href="#/ueben/neu">${chip('sparkles', 'violet')}<b>Neue Fragen</b><small>${unseen} noch nie beantwortet</small></a>
+        <a class="tile" href="#/ueben/alle">${chip('library', 'blue')}<b>Alle Fragen</b><small>${QS.length} Fragen, zufällig</small></a>
       </div>
       <h3>Nach Kapitel</h3>
-      <div class="list">${CATS.map(c => { const p = catProgress(c.id); return `<a class="list-item" href="#/ueben/${c.id}"><span class="li-icon">${c.icon}</span><span class="li-body"><b>${c.title}</b><span class="bar"><i style="width:${p.pct}%"></i></span></span><span class="muted small">${p.mastered}/${p.total}</span></a>`; }).join('')}</div>`;
+      <div class="list">${CATS.map(c => { const p = catProgress(c.id); return `<a class="list-item" href="#/ueben/${c.id}">${catChip(c.id)}<span class="li-body"><b>${c.title}</b><span class="bar"><i style="width:${p.pct}%"></i></span></span><span class="muted small">${p.mastered}/${p.total}</span></a>`; }).join('')}</div>`;
   }
 
   function pickPractice(mode) {
@@ -300,7 +315,7 @@
   function questionHTML(item, idx, total, showSolution) {
     const { q, order, selected } = item;
     return `${q.sign ? `<div class="sign q-sign">${Signs.render(q.sign)}</div>` : ''}
-      <p class="q-meta muted small">${CATMAP[q.cat].icon} ${CATMAP[q.cat].title} · Frage ${idx + 1}/${total}</p>
+      <p class="q-meta muted small">${catIc(q.cat)} ${CATMAP[q.cat].title} · Frage ${idx + 1}/${total}</p>
       <p class="q-text">${esc(q.text)}</p>
       <p class="hint small muted">Eine oder zwei Antworten sind richtig.</p>
       <div class="opts">${order.map((oi, k) => {
@@ -329,7 +344,7 @@
     const list = pickPractice(mode).map(prepare);
     const title = mode === 'fehler' ? 'Fehlerfragen' : mode === 'neu' ? 'Neue Fragen' : mode === 'alle' ? 'Alle Fragen' : CATMAP[mode] ? CATMAP[mode].title : 'Gemischt';
     if (!list.length) {
-      app.innerHTML = `<a class="back" href="#/ueben">‹ Üben</a><div class="card center"><h2>🎉 Nichts offen</h2>
+      app.innerHTML = `<a class="back" href="#/ueben">${icon('chevron-left')} Üben</a><div class="card center">${chip('circle-check', 'green', 'lg')}<h2>Nichts offen</h2>
         <p>${mode === 'fehler' ? 'Du hast keine offenen Fehlerfragen.' : 'Keine Fragen in dieser Auswahl.'}</p>
         <a class="btn primary" href="#/ueben/mix">Gemischt üben</a></div>`;
       return;
@@ -338,14 +353,14 @@
     const render = () => {
       if (i >= list.length) return finish();
       const item = list[i];
-      app.innerHTML = `<div class="quiz-top"><a class="back" href="#/ueben">‹ ${esc(title)}</a><span class="muted">✓ ${right}</span></div>
+      app.innerHTML = `<div class="quiz-top"><a class="back" href="#/ueben">${icon('chevron-left')} ${esc(title)}</a><span class="muted">${icon('check')} ${right} richtig</span></div>
         <div class="progress"><i style="width:${(i / list.length) * 100}%"></i></div>
         <div class="card">${questionHTML(item, i, list.length, checked)}<div id="fb"></div></div>
         <div class="actions sticky">${checked ? `<button class="btn primary full" id="next">${i + 1 < list.length ? 'Weiter' : 'Auswertung'}</button>`
           : `<button class="btn primary full" id="check" ${item.selected.length ? '' : 'disabled'}>Prüfen</button>`}</div>`;
       if (checked) {
         const err = errorsFor(item.q, item.selected);
-        $('#fb').innerHTML = `<div class="feedback ${err ? 'bad' : 'ok'}"><b>${err ? `Leider falsch (${err} Fehlerpunkt${err > 1 ? 'e' : ''})` : 'Richtig! ✓'}</b><p>${esc(item.q.exp)}</p></div>`;
+        $('#fb').innerHTML = `<div class="feedback ${err ? 'bad' : 'ok'}"><b>${err ? `Leider falsch (${err} Fehlerpunkt${err > 1 ? 'e' : ''})` : 'Richtig!'}</b><p>${esc(item.q.exp)}</p></div>`;
         $('#next').onclick = () => { i++; checked = false; render(); window.scrollTo(0, 0); };
       } else {
         bindOptions(item, render);
@@ -360,7 +375,7 @@
     const finish = () => {
       const pct = Math.round(right / list.length * 100);
       app.innerHTML = `<div class="card center">${ring(pct, 'richtig')}<h2>${right} von ${list.length} richtig</h2>
-        <p class="muted">${pct >= 90 ? 'Prüfungsniveau erreicht! 💪' : 'Weiter so. Falsche Fragen landen bei den Fehlerfragen.'}</p>
+        <p class="muted">${pct >= 90 ? 'Prüfungsniveau erreicht!' : 'Weiter so. Falsche Fragen landen bei den Fehlerfragen.'}</p>
         <div class="actions"><a class="btn" href="#/ueben">Übersicht</a><button class="btn primary" id="again">Nochmals</button></div></div>`;
       $('#again').onclick = () => viewPractice(mode);
     };
@@ -375,11 +390,11 @@
     app.innerHTML = `<h2 class="page-title">Prüfungssimulation</h2>
       <div class="card">
         <ul class="facts">
-          <li>📋 <b>${EXAM.count} Fragen</b> aus allen Kapiteln</li>
-          <li>⏱️ <b>${EXAM.minutes} Minuten</b> Zeit</li>
-          <li>🎯 Pro Frage <b>3 Punkte</b>, max. <b>${EXAM.maxPoints}</b></li>
-          <li>✅ Bestanden ab <b>${EXAM.passPoints} Punkten</b> (höchstens 15 Fehlerpunkte)</li>
-          <li>☑️ Pro Frage sind <b>eine oder zwei</b> Antworten richtig</li>
+          <li>${chip('library', 'blue', 'sm')}<span><b>${EXAM.count} Fragen</b> aus allen Kapiteln</span></li>
+          <li>${chip('timer', 'amber', 'sm')}<span><b>${EXAM.minutes} Minuten</b> Zeit</span></li>
+          <li>${chip('target', 'violet', 'sm')}<span>Pro Frage <b>3 Punkte</b>, max. <b>${EXAM.maxPoints}</b></span></li>
+          <li>${chip('circle-check', 'green', 'sm')}<span>Bestanden ab <b>${EXAM.passPoints} Punkten</b> (höchstens 15 Fehlerpunkte)</span></li>
+          <li>${chip('check', 'red', 'sm')}<span>Pro Frage sind <b>eine oder zwei</b> Antworten richtig</span></li>
         </ul>
         <p class="small muted">Bewertung in dieser App: Jede falsch angekreuzte oder fehlende richtige Antwort gibt 1 Fehlerpunkt (max. 3 pro Frage). Unbeantwortete Fragen zählen 3 Fehlerpunkte. Die Lösungen siehst du erst am Schluss.</p>
         <button class="btn primary full" id="start">Prüfung starten</button>
@@ -410,7 +425,7 @@
     if (exam.done) return viewExamResult();
     const item = exam.items[exam.i];
     const answered = exam.items.filter(x => x.selected.length).length;
-    app.innerHTML = `<div class="quiz-top"><span class="timer" id="timer">⏱️ ${fmt(timeLeft())}</span><span class="muted">${answered}/${EXAM.count} beantwortet</span></div>
+    app.innerHTML = `<div class="quiz-top"><span class="timer" id="timer">${icon('timer')}<span>${fmt(timeLeft())}</span></span><span class="muted">${answered}/${EXAM.count} beantwortet</span></div>
       <div class="card">${questionHTML(item, exam.i, EXAM.count, false)}</div>
       <div class="actions sticky">
         <button class="btn" id="prev" ${exam.i === 0 ? 'disabled' : ''}>‹ Zurück</button>
@@ -430,7 +445,7 @@
       const el = $('#timer');
       if (!exam || exam.done || !el) return clearInterval(viewExam.timer);
       const t = timeLeft();
-      el.textContent = `⏱️ ${fmt(t)}`;
+      el.lastChild.textContent = fmt(t);
       el.classList.toggle('low', t < 300);
       if (t <= 0) { clearInterval(viewExam.timer); finishExam(true); }
     }, 1000);
@@ -464,14 +479,14 @@
     const perCat = {};
     exam.items.forEach(x => { const p = perCat[x.q.cat] = perCat[x.q.cat] || { n: 0, err: 0 }; p.n++; p.err += x.err; });
     app.innerHTML = `<div class="card center result ${r.passed ? 'pass' : 'fail'}">
-        <div class="result-emoji">${r.passed ? '🎉' : '📚'}</div>
+        ${chip(r.passed ? 'trophy' : 'book-open', r.passed ? 'green' : 'red', 'lg')}
         <h2>${r.passed ? 'Bestanden!' : 'Nicht bestanden'}</h2>
         <p class="big-score">${r.points} / ${EXAM.maxPoints}</p>
         <p class="muted">${r.errors} Fehlerpunkte (erlaubt: 15) · Zeit ${fmt(r.seconds)}${r.timeout ? ' · Zeit abgelaufen' : ''}</p>
         <div class="actions"><a class="btn" href="#/">Start</a><button class="btn primary" id="newExam">Neue Prüfung</button></div>
       </div>
       <section class="card"><h3>Fehlerpunkte nach Kapitel</h3>${Object.entries(perCat).sort((a, b) => b[1].err - a[1].err).map(([c, p]) =>
-        `<a class="bar-row" href="#/lernen/${c}"><span>${CATMAP[c].icon} ${CATMAP[c].title}</span><span class="muted small">${p.err} FP / ${p.n} Fragen</span></a>`).join('')}</section>
+        `<a class="bar-row" href="#/lernen/${c}" style="grid-template-columns:auto 1fr auto">${catChip(c, 'sm')}<span>${CATMAP[c].title}</span><span class="muted small">${p.err} FP / ${p.n} Fragen</span></a>`).join('')}</section>
       <h3>${wrongItems.length ? `Deine Fehler (${wrongItems.length})` : 'Keine Fehler, perfekt!'}</h3>
       ${wrongItems.map((x) => `<div class="card review">${questionHTML(x, exam.items.indexOf(x), EXAM.count, true)}
         <div class="feedback bad"><b>${x.selected.length ? `${x.err} Fehlerpunkt${x.err > 1 ? 'e' : ''}` : 'Nicht beantwortet (3 Fehlerpunkte)'}</b><p>${esc(x.q.exp)}</p></div></div>`).join('')}`;
@@ -509,18 +524,18 @@
   function viewMore() {
     app.innerHTML = `<h2 class="page-title">Mehr</h2>
       <div class="list">
-        <a class="list-item" href="#/signale"><span class="li-icon">🚸</span><span class="li-body"><b>Alle Signale & Markierungen</b><small class="muted">${Signs.list.length} offizielle Signale mit Erklärung, Quiz</small></span><span class="chev">›</span></a>
-        <a class="list-item" href="#/rechner"><span class="li-icon">🛑</span><span class="li-body"><b>Anhalteweg-Rechner</b><small class="muted">Reaktions- und Bremsweg berechnen</small></span><span class="chev">›</span></a>
-        <a class="list-item" href="#/lernen/ausweis"><span class="li-icon">🪪</span><span class="li-body"><b>Weg zum Führerausweis</b><small class="muted">Alle Schritte und Fristen</small></span><span class="chev">›</span></a>
-        <a class="list-item" href="#/lernen/unfall"><span class="li-icon">☎️</span><span class="li-body"><b>Notrufnummern</b><small class="muted">117 · 118 · 144 · 112 · 1414</small></span><span class="chev">›</span></a>
+        <a class="list-item" href="#/signale">${chip('signpost', 'green')}<span class="li-body"><b>Alle Signale & Markierungen</b><small class="muted">${Signs.list.length} offizielle Signale mit Erklärung, Quiz</small></span>${CHEV}</a>
+        <a class="list-item" href="#/rechner">${chip('calculator', 'amber')}<span class="li-body"><b>Anhalteweg-Rechner</b><small class="muted">Reaktions- und Bremsweg berechnen</small></span>${CHEV}</a>
+        <a class="list-item" href="#/lernen/ausweis">${chip('id-card', 'blue')}<span class="li-body"><b>Weg zum Führerausweis</b><small class="muted">Alle Schritte und Fristen</small></span>${CHEV}</a>
+        <a class="list-item" href="#/lernen/unfall">${chip('phone', 'red')}<span class="li-body"><b>Notrufnummern</b><small class="muted">117 · 118 · 144 · 112 · 1414</small></span>${CHEV}</a>
       </div>
       <div class="card">
-        <h3>Darstellung</h3>
-        <div class="seg" id="themeSeg">${Object.entries(THEMES).map(([k, v]) => `<button data-t="${k}" class="${getTheme() === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <h3 style="margin-top:0">Darstellung</h3>
+        <div class="seg" id="themeSeg">${Object.entries(THEMES).map(([k, v]) => `<button data-t="${k}" class="${getTheme() === k ? 'on' : ''}">${icon(THEME_IC[k])} ${v}</button>`).join('')}</div>
         <p class="small muted">«Auto» folgt der Einstellung deines Handys.</p>
       </div>
       <div class="card">
-        <h3>Statistik</h3>
+        <h3 style="margin-top:0">Statistik</h3>
         <p>${Object.keys(state.stats).length} von ${QS.length} Fragen beantwortet, ${QS.filter(q => mastered(q.id)).length} gemeistert (2× in Folge richtig).</p>
         <p>${state.exams.length} Prüfungssimulationen, ${state.exams.filter(e => e.passed).length} bestanden.</p>
         <button class="btn danger" id="reset">Fortschritt zurücksetzen</button>

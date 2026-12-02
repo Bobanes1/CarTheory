@@ -1,9 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Weisses Schweizerkreuz, innerhalb der sicheren Zone (66dp) des adaptiven Icons -->
+<!-- Strasse mit Schweizer Fahne (wie icons/icon.svg), skaliert in die sichere Zone (66dp) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#FFFFFF" android:pathData="M47,32h14v15h15v14h-15v15h-14v-15h-15v-14h15z" />
+    <group android:scaleX="0.16" android:scaleY="0.16" android:translateX="13.04" android:translateY="13.04">
+        <path android:pathData="M132,420C190,360 262,330 250,282S214,236 238,214H254C238,236 280,250 284,282S262,360 380,420Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="214" android:endX="0" android:endY="420">
+                    <item android:offset="0" android:color="#FFFF6B5E" />
+                    <item android:offset="1" android:color="#FFE0241B" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:fillColor="#FFFFFFFF" android:pathData="M252,410C250,398 248,390 246,380L262,380C264,390 267,398 270,410ZM256,344C258,334 260,326 261,316L268,317C268,327 266,336 263,345ZM258,288C258,281 257,276 255,270L261,270C263,276 264,281 264,288ZM248,246C247,241 247,237 248,232L253,232C252,237 252,241 253,246Z" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:pathData="M246,214V102" />
+        <path android:fillColor="#FFE0241B" android:pathData="M249,102C282,92 306,116 342,104V176C306,188 282,164 249,174Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M289,120h12v14h14v12h-14v14h-12v-14h-14v-12h14z" />
+    </group>
 </vector>

@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CarTheory – Autoprüfung Schweiz</title>
   <meta name="description" content="Lern-App für die Schweizer Basistheorieprüfung Kategorie B: Lektionen, Übungsfragen, Signale und Prüfungssimulation.">
-  <meta name="theme-color" content="#d52b1e">
+  <meta name="theme-color" content="#f3f4f8">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
   <script>
     /* Gewähltes Farbschema vor dem ersten Zeichnen setzen (verhindert Aufblitzen) */
@@ -18,24 +19,25 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#/" class="brand"><span class="flag" aria-hidden="true"></span>CarTheory <small>Basistheorie Kat. B</small></a>
+      <a href="#/" class="brand"><img class="logo" src="icons/icon.svg" alt="" width="34" height="34">CarTheory <small>Basistheorie Kat. B</small></a>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Farbschema wechseln"></button>
     </div>
   </header>
   <main id="app" class="container" aria-live="polite"></main>
   <nav class="tabbar" aria-label="Hauptnavigation">
-    <a href="#/" data-r="/"><span>🏠</span>Start</a>
-    <a href="#/lernen" data-r="/lernen"><span>📖</span>Lernen</a>
-    <a href="#/ueben" data-r="/ueben"><span>🎯</span>Üben</a>
-    <a href="#/signale" data-r="/signale"><span>🚸</span>Signale</a>
-    <a href="#/pruefung" data-r="/pruefung"><span>📝</span>Prüfung</a>
-    <a href="#/mehr" data-r="/mehr"><span>☰</span>Mehr</a>
+    <a href="#/" data-r="/"><span data-ic="house"></span>Start</a>
+    <a href="#/lernen" data-r="/lernen"><span data-ic="book-open"></span>Lernen</a>
+    <a href="#/ueben" data-r="/ueben"><span data-ic="target"></span>Üben</a>
+    <a href="#/signale" data-r="/signale"><span data-ic="signpost"></span>Signale</a>
+    <a href="#/pruefung" data-r="/pruefung"><span data-ic="file-check"></span>Prüfung</a>
+    <a href="#/mehr" data-r="/mehr"><span data-ic="menu"></span>Mehr</a>
   </nav>
   <script src="js/signdata.js"></script>
   <script src="js/signs.js"></script>
   <script src="js/diagrams.js"></script>
   <script src="js/lessons.js"></script>
   <script src="js/questions.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

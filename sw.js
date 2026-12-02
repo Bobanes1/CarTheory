@@ -1,12 +1,12 @@
 /* Offline-Cache: App funktioniert nach dem ersten Besuch auch ohne Internet.
    Alle Signalbilder werden beim Installieren mitgeladen. */
-const CACHE = 'cartheory-v3';
+const CACHE = 'cartheory-v4';
 self.window = self;
 importScripts('js/signdata.js');
 const IMAGES = [...new Set((self.SIGNDATA || []).map((s) => 'img/signs/' + s.img))];
 const FILES = [
-  './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
-  'js/signdata.js', 'js/signs.js', 'js/diagrams.js', 'js/lessons.js', 'js/questions.js', 'js/app.js'
+  './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'fonts/inter.woff2',
+  'js/signdata.js', 'js/signs.js', 'js/diagrams.js', 'js/lessons.js', 'js/questions.js', 'js/icons.js', 'js/app.js'
 ];
 
 self.addEventListener('install', (e) => {
