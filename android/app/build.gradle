@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Die Web-App (index.html, css, js, icons) wird beim Build als Asset "www" ins APK kopiert.
+def webRoot = rootProject.projectDir.parentFile
+def webOut = layout.buildDirectory.dir("generated/webassets")
+
+tasks.register('copyWebApp', Sync) {
+    from(webRoot) {
+        include 'index.html', 'manifest.webmanifest', 'css/**', 'js/**', 'icons/**'
+    }
+    into webOut.map { it.dir('www') }
+}
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as int
+def keystorePath = System.getenv('CARTHEORY_KEYSTORE')
+
+android {
+    namespace 'ch.cartheory.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'ch.cartheory.app'
+        minSdk 26
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        if (keystorePath) {
+            release {
+                storeFile file(keystorePath)
+                storePassword System.getenv('CARTHEORY_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('CARTHEORY_KEY_ALIAS')
+                keyPassword System.getenv('CARTHEORY_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Ohne eigenen Schlüssel wird mit dem Debug-Schlüssel signiert (zum direkten Installieren ok).
+            signingConfig keystorePath ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [webOut]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'copyWebApp' }

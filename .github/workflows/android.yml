@@ -1,0 +1,83 @@
+name: Android APK
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'css/**'
+      - 'js/**'
+      - 'icons/**'
+      - 'android/**'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      # Optional: eigener Signaturschlüssel aus den Repository-Secrets.
+      # Ohne Secrets wird das APK mit einem Debug-Schlüssel signiert.
+      - name: Signaturschlüssel vorbereiten
+        env:
+          KS: ${{ secrets.CARTHEORY_KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.CARTHEORY_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.CARTHEORY_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.CARTHEORY_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "CARTHEORY_KEYSTORE=$RUNNER_TEMP/release.jks"
+              echo "CARTHEORY_KEYSTORE_PASSWORD=$KS_PASS"
+              echo "CARTHEORY_KEY_ALIAS=$KEY_ALIAS"
+              echo "CARTHEORY_KEY_PASSWORD=$KEY_PASS"
+            } >> "$GITHUB_ENV"
+            echo "Eigener Schlüssel wird verwendet."
+          else
+            echo "Kein Schlüssel hinterlegt, Debug-Signatur wird verwendet."
+          fi
+
+      - name: APK bauen
+        run: gradle -p android assembleRelease --no-daemon
+
+      - name: APK umbenennen
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/CarTheory-1.0.${GITHUB_RUN_NUMBER}.apk"
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CarTheory-apk
+          path: dist/*.apk
+
+      - name: GitHub Release veröffentlichen
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0.${GITHUB_RUN_NUMBER}"
+          gh release create "$TAG" dist/*.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "CarTheory $TAG" \
+            --latest \
+            --notes "Android-App zum Lernen für die Schweizer Basistheorieprüfung Kat. B.
+
+          **Installation:** Die APK-Datei unten auf dem Handy herunterladen und öffnen. Beim ersten Mal muss Android die Installation aus dieser Quelle erlauben («Unbekannte Apps installieren»)."

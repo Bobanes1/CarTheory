@@ -1,0 +1,6 @@
+<resources>
+    <color name="brand_red">#D52B1E</color>
+    <color name="brand_red_dark">#9E1C13</color>
+    <color name="bg_light">#F4F5F7</color>
+    <color name="bg_dark">#121316</color>
+</resources>

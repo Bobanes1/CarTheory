@@ -22,6 +22,25 @@
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignorieren */ } }
   let state = load();
 
+  // ---------- Farbschema (Auto / Hell / Dunkel) ----------
+  const THEME_KEY = 'cartheory.theme';
+  const THEMES = { auto: '🌓 Auto', light: '☀️ Hell', dark: '🌙 Dunkel' };
+  function getTheme() { try { const t = localStorage.getItem(THEME_KEY); return THEMES[t] ? t : 'auto'; } catch (e) { return 'auto'; } }
+  function applyTheme(t) {
+    const root = document.documentElement;
+    if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) { /* ignorieren */ }
+    const dark = t === 'dark' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#9e1c13' : '#d52b1e');
+    const btn = document.getElementById('themeBtn');
+    if (btn) { btn.textContent = THEMES[t]; btn.title = 'Farbschema: ' + THEMES[t].slice(3) + ' (tippen zum Wechseln)'; }
+  }
+  function cycleTheme() { const order = ['auto', 'light', 'dark']; applyTheme(order[(order.indexOf(getTheme()) + 1) % 3]); }
+  applyTheme(getTheme());
+  document.getElementById('themeBtn').onclick = cycleTheme;
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(getTheme()));
+
   // ---------- Hilfsfunktionen ----------
   const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
   const shuffle = (arr) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -447,6 +466,11 @@
         <a class="list-item" href="#/lernen/unfall"><span class="li-icon">☎️</span><span class="li-body"><b>Notrufnummern</b><small class="muted">117 · 118 · 144 · 112 · 1414</small></span><span class="chev">›</span></a>
       </div>
       <div class="card">
+        <h3>Darstellung</h3>
+        <div class="seg" id="themeSeg">${Object.entries(THEMES).map(([k, v]) => `<button data-t="${k}" class="${getTheme() === k ? 'on' : ''}">${v}</button>`).join('')}</div>
+        <p class="small muted">«Auto» folgt der Einstellung deines Handys.</p>
+      </div>
+      <div class="card">
         <h3>Statistik</h3>
         <p>${Object.keys(state.stats).length} von ${QS.length} Fragen beantwortet, ${QS.filter(q => mastered(q.id)).length} gemeistert (2× in Folge richtig).</p>
         <p>${state.exams.length} Prüfungssimulationen, ${state.exams.filter(e => e.passed).length} bestanden.</p>
@@ -456,6 +480,7 @@
         <p><b>Hinweis:</b> Diese App ist ein Lernhilfsmittel und nicht offiziell. Die Inhalte beruhen auf dem Schweizer Strassenverkehrsrecht (SVG, VRV, SSV, VZV) und wurden sorgfältig zusammengestellt. Verbindlich sind die aktuellen Gesetzestexte (fedlex.admin.ch) und die Angaben deines kantonalen Strassenverkehrsamts. Die offiziellen Prüfungsfragen sind nicht öffentlich.</p>
         <p>Dein Fortschritt wird nur lokal in diesem Browser gespeichert.</p>
       </div>`;
+    app.querySelectorAll('#themeSeg button').forEach(b => b.onclick = () => { applyTheme(b.dataset.t); viewMore(); });
     $('#reset').onclick = () => {
       if (confirm('Wirklich den gesamten Lernfortschritt löschen?')) { state = blank(); save(); viewMore(); }
     };

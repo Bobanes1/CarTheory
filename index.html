@@ -10,10 +10,17 @@
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icons/icon.svg">
   <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Gewähltes Farbschema vor dem ersten Zeichnen setzen (verhindert Aufblitzen) */
+    try { var t = localStorage.getItem('cartheory.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="topbar">
-    <a href="#/" class="brand"><span class="flag" aria-hidden="true"></span>CarTheory <small>Basistheorie Kat. B</small></a>
+    <div class="topbar-inner">
+      <a href="#/" class="brand"><span class="flag" aria-hidden="true"></span>CarTheory <small>Basistheorie Kat. B</small></a>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Farbschema wechseln"></button>
+    </div>
   </header>
   <main id="app" class="container" aria-live="polite"></main>
   <nav class="tabbar" aria-label="Hauptnavigation">

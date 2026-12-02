@@ -1,5 +1,5 @@
 /* Offline-Cache: App funktioniert nach dem ersten Besuch auch ohne Internet. */
-const CACHE = 'cartheory-v1';
+const CACHE = 'cartheory-v2';
 const FILES = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest', 'icons/icon.svg',
   'js/signs.js', 'js/lessons.js', 'js/questions.js', 'js/app.js'
