@@ -1,0 +1,14 @@
+{
+  "name": "CarTheory – Autoprüfung Schweiz",
+  "short_name": "CarTheory",
+  "description": "Lern-App für die Schweizer Basistheorieprüfung Kategorie B",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#d52b1e",
+  "lang": "de-CH",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
