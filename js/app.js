@@ -18,7 +18,7 @@
     } catch (e) { /* Speicher nicht verfügbar */ }
     return blank();
   }
-  function blank() { return { stats: {}, exams: [], read: {}, signs: {} }; }
+  function blank() { return { stats: {}, exams: [], read: {}, signs: {}, cases: {} }; }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* ignorieren */ } }
   let state = load();
 
@@ -92,7 +92,7 @@
   }
 
   function setNav(route) {
-    const alias = { '/signalquiz': '/signale', '/rechner': '/mehr' };
+    const alias = { '/signalquiz': '/signale', '/rechner': '/mehr', '/faelle': '/ueben' };
     const r = alias[route] || route;
     document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === '/' ? r === '/' : r.startsWith(a.dataset.r)));
   }
@@ -124,6 +124,7 @@
         <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler">${chip('rotate-ccw', 'amber')}<b>Fehler wiederholen</b><small>${wrong} offene Fehler</small></a>
         <a class="tile" href="#/signale">${chip('signpost', 'green')}<b>Alle Signale</b><small>${Signs.list.length} offizielle Signale</small></a>
       </div>
+      <a class="card next" href="#/faelle">${chip('split', 'violet')}<div><span class="eyebrow">Neu · Fallbeispiele</span><b>Verkehrssituationen lösen</b><small class="muted">${caseDone()} von ${Cases.list.length} gelöst</small></div>${CHEV}</a>
       ${nextCat ? `<a class="card next" href="#/lernen/${nextCat.id}">${catChip(nextCat.id)}<div><span class="eyebrow">Weiterlernen</span><b>${nextCat.title}</b></div>${CHEV}</a>` : `<div class="card next">${chip('graduation-cap', 'green')}<div><b>Alle Kapitel gelesen!</b><small class="muted">Jetzt fleissig Prüfungen simulieren.</small></div></div>`}
       <section class="card">
         <h3>Prüfungssimulationen</h3>
@@ -293,6 +294,7 @@
         <a class="tile" href="#/ueben/neu">${chip('sparkles', 'violet')}<b>Neue Fragen</b><small>${unseen} noch nie beantwortet</small></a>
         <a class="tile" href="#/ueben/alle">${chip('library', 'blue')}<b>Alle Fragen</b><small>${QS.length} Fragen, zufällig</small></a>
       </div>
+      <a class="card next" href="#/faelle">${chip('split', 'violet')}<div><span class="eyebrow">Fallbeispiele</span><b>Verkehrssituationen lösen</b><small class="muted">Wer fährt zuerst? Was tust du? · ${caseDone()}/${Cases.list.length} gelöst</small></div>${CHEV}</a>
       <h3>Nach Kapitel</h3>
       <div class="list">${CATS.map(c => { const p = catProgress(c.id); return `<a class="list-item" href="#/ueben/${c.id}">${catChip(c.id)}<span class="li-body"><b>${c.title}</b><span class="bar"><i style="width:${p.pct}%"></i></span></span><span class="muted small">${p.mastered}/${p.total}</span></a>`; }).join('')}</div>`;
   }
@@ -494,6 +496,84 @@
     window.scrollTo(0, 0);
   }
 
+  // ---------- Fallbeispiele ----------
+  const caseDone = () => Cases.list.filter(c => (state.cases[c.id] || 0) > 0).length;
+  let caseRun = null; // { ids, i, right }
+
+  function viewCasesMenu() {
+    const order = Cases.list.filter(c => c.type === 'order'), choice = Cases.list.filter(c => c.type === 'choice');
+    const item = (c) => `<a class="list-item" href="#/faelle/${c.id}">${chip(c.type === 'order' ? 'split' : 'target', c.type === 'order' ? 'violet' : 'blue', 'sm')}
+      <span class="li-body"><b>${esc(c.title)}</b></span>${(state.cases[c.id] || 0) > 0 ? `<span class="badge ok">${icon('check')} gelöst</span>` : CHEV}</a>`;
+    app.innerHTML = `<h2 class="page-title">Fallbeispiele</h2>
+      <p class="muted">Verkehrssituationen von oben. Bei «Wer fährt zuerst?» tippst du die Fahrzeuge in der richtigen Reihenfolge an. Die Pfeile zeigen, wohin jedes Fahrzeug fährt, die orangen Punkte sind Blinker.</p>
+      <div class="actions"><button class="btn primary" id="runAll">${icon('sparkles')} Alle durchspielen</button></div>
+      <p class="small muted">${caseDone()} von ${Cases.list.length} gelöst. Ungelöste kommen zuerst.</p>
+      <h3>Wer fährt zuerst? (${order.length})</h3><div class="list">${order.map(item).join('')}</div>
+      <h3>Was tust du? (${choice.length})</h3><div class="list">${choice.map(item).join('')}</div>`;
+    $('#runAll').onclick = () => {
+      const ids = shuffle(Cases.list).sort((a, b) => (state.cases[a.id] || 0) - (state.cases[b.id] || 0)).map(c => c.id);
+      caseRun = { ids, i: 0, right: 0 };
+      go('#/faelle/' + ids[0]);
+    };
+  }
+
+  function viewCase(id) {
+    const cs = Cases.list.find(c => c.id === id);
+    if (!cs) return go('#/faelle');
+    if (caseRun && caseRun.ids[caseRun.i] !== id) caseRun = null;
+    const pos = caseRun ? `${caseRun.i + 1} / ${caseRun.ids.length}` : '';
+    let order = [], sel = -1, done = false;
+    const nextHref = () => {
+      if (caseRun) return caseRun.i + 1 < caseRun.ids.length ? '#/faelle/' + caseRun.ids[caseRun.i + 1] : '#/faelle';
+      const k = Cases.list.indexOf(cs);
+      return Cases.list[k + 1] ? '#/faelle/' + Cases.list[k + 1].id : '#/faelle';
+    };
+    const render = () => {
+      const isOrder = cs.type === 'order';
+      const ok = done && (isOrder ? order.join() === cs.answer.join() : cs.c.includes(sel));
+      const shown = done && isOrder ? cs.answer : order;
+      app.innerHTML = `<div class="quiz-top"><a class="back" href="#/faelle">${icon('chevron-left')} Fallbeispiele</a><span class="muted">${pos}</span></div>
+        <div class="card case">
+          <p class="q-meta muted small">${icon(isOrder ? 'split' : 'target')} ${esc(cs.title)}</p>
+          <p class="q-text">${isOrder ? 'In welcher Reihenfolge fahren die Fahrzeuge?' : esc(cs.q)}</p>
+          ${isOrder ? `<p class="hint small muted">${done ? 'Richtige Reihenfolge:' : 'Tippe die Fahrzeuge der Reihe nach an. Nochmals tippen entfernt.'}</p>` : ''}
+          <div class="case-scene">${Cases.render(cs, { order: shown, interactive: isOrder && !done })}</div>
+          ${isOrder ? `<div class="order-line">${cs.scene.v.map((_, k) => { const v = shown[k]; return `<span class="slot ${v ? 'on' : ''}">${v ? esc(v) : k + 1}</span>`; }).join('<span class="muted">›</span>')}</div>`
+            : `<div class="opts">${cs.opts.map((o, k) => {
+              let cls = sel === k ? 'selected' : '';
+              if (done) cls = cs.c.includes(k) ? 'correct' : (sel === k ? 'wrong' : '');
+              return `<button class="opt ${cls}" data-k="${k}" ${done ? 'disabled' : ''}><span class="opt-letter">${'ABCD'[k]}</span><span class="opt-txt">${esc(o)}</span></button>`;
+            }).join('')}</div>`}
+          ${done ? `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Richtig!' : isOrder ? `Leider falsch. Deine Reihenfolge: ${order.join(', ')}` : 'Leider falsch.'}</b><p>${esc(cs.exp)}</p></div>` : ''}
+        </div>
+        <div class="actions sticky">${done ? `<a class="btn primary full" href="${nextHref()}">${caseRun && caseRun.i + 1 >= caseRun.ids.length ? 'Fertig' : 'Nächster Fall'}</a>`
+          : `${isOrder ? '<button class="btn" id="reset">Zurücksetzen</button>' : ''}<button class="btn primary" id="check" ${(isOrder ? order.length === cs.scene.v.length : sel >= 0) ? '' : 'disabled'}>Prüfen</button>`}</div>`;
+      if (done) {
+        const a = $('.actions.sticky a');
+        a.onclick = () => { if (caseRun) { caseRun.i++; if (caseRun.i >= caseRun.ids.length) caseRun = null; } };
+        return;
+      }
+      if (isOrder) {
+        app.querySelectorAll('.cv').forEach(g => g.onclick = () => {
+          const v = g.dataset.v, at = order.indexOf(v);
+          if (at >= 0) order.splice(at, 1); else order.push(v);
+          render();
+        });
+        $('#reset').onclick = () => { order = []; render(); };
+      } else {
+        app.querySelectorAll('.opt').forEach(b => b.onclick = () => { sel = +b.dataset.k; render(); });
+      }
+      $('#check').onclick = () => {
+        done = true;
+        const right = isOrder ? order.join() === cs.answer.join() : cs.c.includes(sel);
+        state.cases[cs.id] = right ? (state.cases[cs.id] || 0) + 1 : 0; save();
+        if (caseRun && right) caseRun.right++;
+        render();
+      };
+    };
+    render();
+  }
+
   // ---------- Anhalteweg-Rechner ----------
   function viewCalc() {
     app.innerHTML = `<h2 class="page-title">Anhalteweg-Rechner</h2>
@@ -525,6 +605,7 @@
     app.innerHTML = `<h2 class="page-title">Mehr</h2>
       <div class="list">
         <a class="list-item" href="#/signale">${chip('signpost', 'green')}<span class="li-body"><b>Alle Signale & Markierungen</b><small class="muted">${Signs.list.length} offizielle Signale mit Erklärung, Quiz</small></span>${CHEV}</a>
+        <a class="list-item" href="#/faelle">${chip('split', 'violet')}<span class="li-body"><b>Fallbeispiele</b><small class="muted">${Cases.list.length} Verkehrssituationen zum Einordnen</small></span>${CHEV}</a>
         <a class="list-item" href="#/rechner">${chip('calculator', 'amber')}<span class="li-body"><b>Anhalteweg-Rechner</b><small class="muted">Reaktions- und Bremsweg berechnen</small></span>${CHEV}</a>
         <a class="list-item" href="#/lernen/ausweis">${chip('id-card', 'blue')}<span class="li-body"><b>Weg zum Führerausweis</b><small class="muted">Alle Schritte und Fristen</small></span>${CHEV}</a>
         <a class="list-item" href="#/lernen/unfall">${chip('phone', 'red')}<span class="li-body"><b>Notrufnummern</b><small class="muted">117 · 118 · 144 · 112 · 1414</small></span>${CHEV}</a>
@@ -566,6 +647,7 @@
       case 'ueben': parts[1] ? viewPractice(parts[1]) : viewPracticeMenu(); break;
       case 'pruefung': viewExamIntro(); break;
       case 'rechner': viewCalc(); break;
+      case 'faelle': parts[1] ? viewCase(parts[1]) : viewCasesMenu(); break;
       case 'mehr': viewMore(); break;
       default: viewHome();
     }

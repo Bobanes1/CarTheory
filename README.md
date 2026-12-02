@@ -7,6 +7,7 @@ Lern-App für die **Basistheorieprüfung Kategorie B** in der Schweiz. Sie läuf
 - **Üben**: 232 Fragen im Prüfungsstil, viele davon mit offiziellem Signalbild (3 Antworten, davon 1 oder 2 richtig), mit sofortiger Lösung und Erklärung
 - **Fehler wiederholen**: Falsch beantwortete Fragen kommen automatisch wieder
 - **Prüfungssimulation**: 50 Fragen, 45 Minuten, 150 Punkte, bestanden ab 135, mit Auswertung pro Kapitel
+- **Fallbeispiele**: 23 Verkehrssituationen als Grafik von oben. Bei 11 Verzweigungen tippt man die Fahrzeuge in der richtigen Reihenfolge an (Rechtsvortritt, Linksabbiegen, Stop, Kein Vortritt, Hauptstrasse, Tram, Blaulicht), bei 12 Situationen wählt man das richtige Verhalten (Kreisel, Fussgängerstreifen, Bus, Sicherheitslinie, Rettungsgasse, Bahnübergang …)
 - **Alle Signale**: Übersicht über alle 276 Signale, Zusatztafeln, Markierungen und Leiteinrichtungen der Signalisationsverordnung (SSV, Anhang 2) mit Suche, Gruppen, Erklärung und Signal-Quiz
 - **Anhalteweg-Rechner**
 - **Darkmode**: Auto (folgt dem Handy), Hell oder Dunkel, umschaltbar oben rechts oder unter «Mehr»
