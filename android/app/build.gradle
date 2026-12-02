@@ -8,7 +8,7 @@ def webOut = layout.buildDirectory.dir("generated/webassets")
 
 tasks.register('copyWebApp', Sync) {
     from(webRoot) {
-        include 'index.html', 'manifest.webmanifest', 'css/**', 'js/**', 'icons/**'
+        include 'index.html', 'manifest.webmanifest', 'css/**', 'js/**', 'icons/**', 'img/**'
     }
     into webOut.map { it.dir('www') }
 }

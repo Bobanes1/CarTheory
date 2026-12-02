@@ -78,7 +78,7 @@
   }
 
   function setNav(route) {
-    const alias = { '/signale': '/mehr', '/signalquiz': '/mehr', '/rechner': '/mehr' };
+    const alias = { '/signalquiz': '/signale', '/rechner': '/mehr' };
     const r = alias[route] || route;
     document.querySelectorAll('.tabbar a').forEach(a => a.classList.toggle('active', a.dataset.r === '/' ? r === '/' : r.startsWith(a.dataset.r)));
   }
@@ -107,7 +107,7 @@
         <a class="tile primary" href="#/pruefung"><span class="ti">📝</span><b>Prüfung simulieren</b><small>50 Fragen · 45 Min.</small></a>
         <a class="tile" href="#/ueben/mix"><span class="ti">🎯</span><b>Schnell üben</b><small>15 gemischte Fragen</small></a>
         <a class="tile ${wrong ? 'warn' : ''}" href="#/ueben/fehler"><span class="ti">🔁</span><b>Fehler wiederholen</b><small>${wrong} offene Fehler</small></a>
-        <a class="tile" href="#/signale"><span class="ti">🚸</span><b>Signal-Trainer</b><small>${Object.keys(Signs.all).length} Signale</small></a>
+        <a class="tile" href="#/signale"><span class="ti">🚸</span><b>Alle Signale</b><small>${Signs.list.length} offizielle Signale</small></a>
       </div>
       ${nextCat ? `<a class="card next" href="#/lernen/${nextCat.id}"><span>${nextCat.icon}</span><div><small class="muted">Weiterlernen</small><b>${nextCat.title}</b></div><span class="chev">›</span></a>` : `<div class="card next"><span>🎓</span><div><b>Alle Kapitel gelesen!</b><small class="muted">Jetzt fleissig Prüfungen simulieren.</small></div></div>`}
       <section class="card">
@@ -135,7 +135,8 @@
 
   function viewLearn() {
     app.innerHTML = `<h2 class="page-title">Lernen</h2>
-      <p class="muted">Lies die Kapitel und übe danach die passenden Fragen.</p>
+      <p class="muted">Lies die Kapitel und übe danach die passenden Fragen. Tippe auf ein Signal in einer Lektion, um seine Erklärung zu sehen.</p>
+      <a class="card next" href="#/signale"><span>🚸</span><div><small class="muted">Nachschlagen</small><b>Alle ${Signs.list.length} Signale & Markierungen</b></div><span class="chev">›</span></a>
       <div class="list">${CATS.map(c => {
         const p = catProgress(c.id);
         return `<a class="list-item" href="#/lernen/${c.id}"><span class="li-icon">${c.icon}</span>
@@ -157,24 +158,65 @@
         <a class="btn primary" href="#/ueben/${id}">Fragen üben (${catProgress(id).total})</a>
       </div>
       <div class="pager">${prev ? `<a href="#/lernen/${prev.id}">‹ ${prev.title}</a>` : '<span></span>'}${next ? `<a href="#/lernen/${next.id}">${next.title} ›</a>` : ''}</div>`;
+    bindSignFigures(app);
     $('#markRead').onclick = () => { state.read[id] = !state.read[id]; save(); viewLesson(id); };
     window.scrollTo(0, 0);
   }
 
-  function viewSigns() {
-    const groups = {};
-    Object.entries(Signs.all).forEach(([id, s]) => (groups[s.group] = groups[s.group] || []).push([id, s]));
-    app.innerHTML = `<h2 class="page-title">Signal-Trainer</h2>
-      <div class="actions"><a class="btn primary" href="#/signalquiz">🎴 Signal-Quiz starten</a></div>
-      ${Object.entries(groups).map(([g, list]) => `<h3>${g}</h3><div class="sign-grid">${list.map(([id, s]) =>
-        `<button class="sign-card" data-id="${id}"><span class="sign">${s.svg()}</span><span class="sign-name">${s.name}</span></button>`).join('')}</div>`).join('')}
-      <p class="small muted">Vereinfachte Darstellungen. Massgebend sind die Originalsignale gemäss Signalisationsverordnung (SSV).</p>`;
-    app.querySelectorAll('.sign-card').forEach(b => b.onclick = () => showSign(b.dataset.id));
+  // ---------- Signal-Übersicht (alle offiziellen Signale der SSV) ----------
+  let signFilter = { g: 'alle', q: '' };
+  const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+  function viewSigns(group) {
+    if (group) signFilter.g = group;
+    const G = Signs.GROUPS;
+    const known = Signs.quizzable().filter(s => (state.signs[s.n] || 0) > 0).length;
+    app.innerHTML = `<h2 class="page-title">Signale & Markierungen</h2>
+      <p class="muted">Alle <b>${Signs.list.length}</b> offiziellen Signale, Zusatztafeln, Markierungen und Leiteinrichtungen der Schweiz (Signalisationsverordnung SSV). Tippe ein Signal an für die Erklärung.</p>
+      <div class="actions"><a class="btn primary" href="#/signalquiz/${signFilter.g}">🎴 Signal-Quiz${signFilter.g !== 'alle' ? ' (diese Gruppe)' : ''}</a><span class="muted small">${known} von ${Signs.quizzable().length} schon richtig erkannt</span></div>
+      <input type="search" id="signSearch" class="search" placeholder="Suchen, z. B. «Parkieren» oder «2.49»" value="${esc(signFilter.q)}" aria-label="Signale durchsuchen">
+      <div class="chips" role="tablist">${[{ id: 'alle', title: 'Alle', icon: '🔎' }].concat(G).map(g =>
+        `<button class="chip ${signFilter.g === g.id ? 'active' : ''}" data-g="${g.id}">${g.icon} ${g.title}</button>`).join('')}</div>
+      <div id="signList"></div>
+      <p class="small muted">Quelle: Signalisationsverordnung (SSV, SR 741.21), Anhang 2. «Beispiel» bedeutet: Die Abbildung zeigt eine mögliche Ausführung.</p>`;
+    const list = $('#signList');
+    const draw = () => {
+      const q = norm(signFilter.q.trim());
+      const groups = G.filter(g => signFilter.g === 'alle' || g.id === signFilter.g);
+      let html = '', count = 0;
+      groups.forEach(g => {
+        const items = Signs.list.filter(s => s.g === g.id && (!q || norm(s.name + ' ' + s.n + ' ' + (s.d || '')).includes(q)));
+        if (!items.length) return;
+        count += items.length;
+        html += `<h3>${g.icon} ${g.title} <span class="muted small">(${items.length})</span></h3>
+          ${q ? '' : `<p class="small muted">${g.info}</p>`}
+          <div class="sign-grid">${items.map(s => `<button class="sign-card ${(state.signs[s.n] || 0) > 0 ? 'learned' : ''}" data-n="${s.n}">
+            <span class="sign">${Signs.img(s.n)}</span><span class="sign-no">${s.n}</span><span class="sign-name">${esc(s.name)}</span></button>`).join('')}</div>`;
+      });
+      list.innerHTML = html || '<p class="muted">Kein Signal gefunden.</p>';
+      list.querySelectorAll('.sign-card').forEach(b => b.onclick = () => showSign(b.dataset.n));
+    };
+    draw();
+    $('#signSearch').oninput = (e) => { signFilter.q = e.target.value; draw(); };
+    app.querySelectorAll('.chip').forEach(c => c.onclick = () => { signFilter.g = c.dataset.g; viewSigns(); });
   }
 
-  function showSign(id) {
-    const s = Signs.all[id];
-    modal(`<div class="sign big">${s.svg()}</div><h3>${s.name}</h3><p class="muted small">${s.group}</p><p>${s.desc}</p>`);
+  function showSign(n) {
+    const s = Signs.get(n);
+    if (!s) return;
+    const g = Signs.GROUPS.find(x => x.id === s.g);
+    const shared = Signs.imgCount[s.img] > 1;
+    modal(`<div class="sign big">${Signs.img(n)}</div>
+      <p class="muted small">${g ? g.icon + ' ' + g.title : ''} · Nr. ${s.n}${s.ex ? ' · Beispiel' : ''}</p>
+      <h3>${esc(s.name)}</h3>
+      ${s.d ? `<p>${esc(s.d)}</p>` : '<p class="muted">Der Name erklärt die Bedeutung. Dieses Signal ist für die Basistheorie weniger wichtig.</p>'}
+      ${shared ? `<p class="small muted">Die Abbildung zeigt mehrere Markierungen; die Nummern stehen im Bild.</p>` : ''}`);
+  }
+
+  // Signale in Lektionen antippbar machen
+  function bindSignFigures(root) {
+    root.querySelectorAll('[data-sign]').forEach(f => { f.tabIndex = 0; f.setAttribute('role', 'button'); f.onclick = () => showSign(f.dataset.sign); f.onkeydown = (e) => { if (e.key === 'Enter') showSign(f.dataset.sign); }; });
+    root.querySelectorAll('img.ssv.inline').forEach(im => { const m = /\(([\d.]+)\)$/.exec(im.alt); if (m) { im.style.cursor = 'pointer'; im.onclick = () => showSign(m[1]); } });
   }
 
   function modal(html) {
@@ -187,32 +229,39 @@
     $('.close', m).focus();
   }
 
-  function viewSignQuiz() {
-    const ids = shuffle(Object.keys(Signs.all));
+  function viewSignQuiz(group) {
+    const g = Signs.GROUPS.find(x => x.id === group);
+    const pool = Signs.quizzable().filter(s => !g || s.g === g.id);
+    // Unbekannte und zuletzt falsche Signale zuerst
+    const ids = shuffle(pool).sort((a, b) => (state.signs[a.n] || 0) - (state.signs[b.n] || 0)).map(s => s.n);
     let i = 0, score = 0;
     const total = Math.min(15, ids.length);
+    const back = `#/signale${g ? '/' + g.id : ''}`;
     const render = () => {
       if (i >= total) {
         app.innerHTML = `<div class="card center"><h2>Signal-Quiz beendet</h2><p class="big-score">${score} / ${total}</p>
-          <div class="actions"><a class="btn" href="#/signale">Zur Übersicht</a><button class="btn primary" id="again">Nochmals</button></div></div>`;
-        $('#again').onclick = viewSignQuiz;
+          <div class="actions"><a class="btn" href="${back}">Zur Übersicht</a><button class="btn primary" id="again">Nochmals</button></div></div>`;
+        $('#again').onclick = () => viewSignQuiz(group);
         return;
       }
-      const id = ids[i];
-      const others = shuffle(Object.keys(Signs.all).filter(x => x !== id)).slice(0, 2);
-      const opts = shuffle([id, ...others]);
-      app.innerHTML = `<div class="quiz-top"><a class="back" href="#/signale">‹ Abbrechen</a><span class="muted">${i + 1} / ${total}</span></div>
-        <div class="card"><div class="sign big">${Signs.render(id)}</div><p class="q-text center">Wie heisst dieses Signal?</p>
-        <div class="opts">${opts.map(o => `<button class="opt" data-id="${o}"><span class="opt-txt">${Signs.all[o].name}</span></button>`).join('')}</div>
+      const s = Signs.get(ids[i]);
+      // Antwortmöglichkeiten aus derselben Gruppe mit anderem Namen
+      const others = shuffle(Signs.quizzable().filter(x => x.g === s.g && x.n !== s.n && x.name !== s.name));
+      const picked = [];
+      for (const o of others) { if (!picked.some(p => p.name === o.name)) picked.push(o); if (picked.length === 2) break; }
+      const opts = shuffle([s, ...picked]);
+      app.innerHTML = `<div class="quiz-top"><a class="back" href="${back}">‹ Abbrechen</a><span class="muted">${i + 1} / ${total}${g ? ' · ' + g.title : ''}</span></div>
+        <div class="card"><div class="sign big">${Signs.img(s.n)}</div><p class="q-text center">Wie heisst ${s.g === '6' ? 'diese Markierung' : 'dieses Signal'}?</p>
+        <div class="opts">${opts.map(o => `<button class="opt" data-n="${o.n}"><span class="opt-txt">${esc(o.name)}</span></button>`).join('')}</div>
         <div id="fb"></div></div>`;
       app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
-        const ok = b.dataset.id === id;
+        const ok = b.dataset.n === s.n;
         if (ok) score++;
-        state.signs[id] = ok ? (state.signs[id] || 0) + 1 : 0; save();
-        app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.id === id) x.classList.add('correct'); else if (x === b) x.classList.add('wrong'); });
-        $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Richtig!' : 'Falsch.'}</b> ${Signs.all[id].desc}</div>
+        state.signs[s.n] = ok ? (state.signs[s.n] || 0) + 1 : 0; save();
+        app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (x.dataset.n === s.n) x.classList.add('correct'); else if (x === b) x.classList.add('wrong'); });
+        $('#fb').innerHTML = `<div class="feedback ${ok ? 'ok' : 'bad'}"><b>${ok ? 'Richtig!' : 'Falsch.'}</b> <b>${esc(s.name)}</b> (${s.n}): ${esc(s.d)}</div>
           <button class="btn primary full" id="nx">Weiter</button>`;
-        $('#nx').onclick = () => { i++; render(); };
+        $('#nx').onclick = () => { i++; render(); window.scrollTo(0, 0); };
       });
     };
     render();
@@ -460,7 +509,7 @@
   function viewMore() {
     app.innerHTML = `<h2 class="page-title">Mehr</h2>
       <div class="list">
-        <a class="list-item" href="#/signale"><span class="li-icon">🚸</span><span class="li-body"><b>Signal-Trainer</b><small class="muted">Signale ansehen und abfragen</small></span><span class="chev">›</span></a>
+        <a class="list-item" href="#/signale"><span class="li-icon">🚸</span><span class="li-body"><b>Alle Signale & Markierungen</b><small class="muted">${Signs.list.length} offizielle Signale mit Erklärung, Quiz</small></span><span class="chev">›</span></a>
         <a class="list-item" href="#/rechner"><span class="li-icon">🛑</span><span class="li-body"><b>Anhalteweg-Rechner</b><small class="muted">Reaktions- und Bremsweg berechnen</small></span><span class="chev">›</span></a>
         <a class="list-item" href="#/lernen/ausweis"><span class="li-icon">🪪</span><span class="li-body"><b>Weg zum Führerausweis</b><small class="muted">Alle Schritte und Fristen</small></span><span class="chev">›</span></a>
         <a class="list-item" href="#/lernen/unfall"><span class="li-icon">☎️</span><span class="li-body"><b>Notrufnummern</b><small class="muted">117 · 118 · 144 · 112 · 1414</small></span><span class="chev">›</span></a>
@@ -497,8 +546,8 @@
     switch (parts[0]) {
       case undefined: viewHome(); break;
       case 'lernen': parts[1] ? viewLesson(parts[1]) : viewLearn(); break;
-      case 'signale': viewSigns(); break;
-      case 'signalquiz': viewSignQuiz(); break;
+      case 'signale': viewSigns(parts[1]); break;
+      case 'signalquiz': viewSignQuiz(parts[1] === 'alle' ? undefined : parts[1]); break;
       case 'ueben': parts[1] ? viewPractice(parts[1]) : viewPracticeMenu(); break;
       case 'pruefung': viewExamIntro(); break;
       case 'rechner': viewCalc(); break;

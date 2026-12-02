@@ -156,8 +156,8 @@ h3 { margin: 1.2em 0 .5em; font-size: 1.05rem; }
 .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
 .progress { height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
-.q-sign, .sign.big { width: 150px; margin: 4px auto 8px; display: block; }
-.q-sign svg, .sign.big svg { width: 100%; height: auto; max-height: 150px; display: block; margin: 0 auto; }
+.q-sign, .sign.big { width: 170px; margin: 4px auto 8px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 12px; padding: 8px; border: 1px solid var(--line); }
+.q-sign img, .sign.big img, .q-sign svg, .sign.big svg { max-width: 100%; height: auto; max-height: 150px; display: block; margin: 0 auto; }
 .q-meta { margin: 0 0 4px; }
 .q-text { font-size: 1.12rem; font-weight: 600; margin: 4px 0; }
 .hint { margin: 0 0 10px; }
@@ -194,11 +194,31 @@ h3 { margin: 1.2em 0 .5em; font-size: 1.05rem; }
 .facts li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .review .q-sign { width: 110px; }
 
-.sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
-.sign-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; color: var(--text); font-family: inherit; }
-.sign-card .sign { width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
-.sign-card svg { max-width: 64px; max-height: 64px; }
+.sign-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+.sign-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; color: var(--text); font-family: inherit; position: relative; }
+.sign-card.learned::after { content: "✓"; position: absolute; top: 4px; right: 7px; color: var(--ok, #1e9e4a); font-weight: 700; font-size: .8rem; }
+.sign-card .sign { width: 100%; height: 76px; display: flex; align-items: center; justify-content: center; background: #fff; border-radius: 8px; padding: 4px; }
+.sign-card img { max-width: 100%; max-height: 68px; object-fit: contain; }
+.sign-no { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sign-name { font-size: .78rem; text-align: center; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
+.search { width: 100%; font: inherit; font-size: 1rem; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); margin: 6px 0 10px; }
+.chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: none; appearance: none; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 99px; padding: 7px 12px; font: inherit; font-size: .85rem; cursor: pointer; white-space: nowrap; }
+.chip.active { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+/* Signale und Grafiken in Lektionen */
+.sig-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin: 12px 0; }
+.sig-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: .8rem; line-height: 1.3; cursor: pointer; border-radius: 10px; padding: 4px; }
+.sig-fig:focus-visible { outline: 2px solid var(--accent); }
+.sig-fig img { width: 100%; height: 84px; object-fit: contain; background: #fff; border-radius: 8px; padding: 6px; border: 1px solid var(--line); }
+.sig-fig figcaption { color: var(--muted); }
+.sig-fig figcaption b { color: var(--text); }
+img.ssv.inline { height: 1.9em; width: auto; vertical-align: middle; background: #fff; border-radius: 4px; padding: 1px; margin: 0 2px; }
+img.ssv.inline.wide { height: 3.2em; }
+.diagram { margin: 14px 0; }
+.diagram svg.dgm { width: 100%; height: auto; max-width: 560px; display: block; margin: 0 auto; border-radius: 12px; border: 1px solid var(--line); }
+.diagram figcaption { font-size: .88rem; color: var(--muted); margin-top: 6px; text-align: center; }
+.diagram figcaption b { color: var(--text); }
+.tabbar a { font-size: .68rem; }
 
 .modal { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
 .modal-box { background: var(--card); border-radius: var(--radius); padding: 20px; max-width: 420px; width: 100%; text-align: center; max-height: 90vh; overflow: auto; }

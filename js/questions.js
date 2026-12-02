@@ -118,9 +118,9 @@
   q('tempo', 'Was verlängert die Reaktionszeit?',
     ['Müdigkeit', 'Alkohol', 'Der Sicherheitsgurt'], [0, 1],
     'Müdigkeit, Alkohol, Drogen, Medikamente und Ablenkung verlängern die Reaktionszeit.');
-  q('tempo', 'Personenwagen mit Wohnwagen (bis 3,5 t, für 100 km/h zugelassen): Wie schnell darfst du auf der Autobahn höchstens fahren?',
+  q('tempo', 'Personenwagen mit Wohnwagen (Gesamtgewicht des Anhängers höchstens 3,5 t): Wie schnell darfst du auf der Autobahn höchstens fahren?',
     ['80 km/h', '100 km/h', '120 km/h'], [1],
-    'Seit 2021 dürfen solche Gespanne auf Autobahnen und Autostrassen 100 km/h fahren, wenn beide Fahrzeuge dafür zugelassen sind.');
+    'Leichte Motorwagen mit Anhänger dürfen auf Autobahnen und Autostrassen 100 km/h fahren, sofern das Gesamtgewicht des Anhängers 3,5 t nicht übersteigt (Art. 5 VRV).');
   q('tempo', 'Personenwagen mit Anhänger: Wie schnell darfst du ausserorts auf einer normalen Strasse höchstens fahren?',
     ['60 km/h', '80 km/h', '100 km/h'], [1], 'Ausserorts gilt für Gespanne 80 km/h.');
   q('tempo', 'Was gilt für Fahrzeuge mit Spikesreifen?',
@@ -128,16 +128,16 @@
     'Spikes: max. 80 km/h, nicht auf Autobahnen/Autostrassen, erlaubt vom 1. November bis 30. April.');
   q('tempo', 'Was gilt in dieser Zone (sofern nichts anderes signalisiert ist)?',
     ['Höchstgeschwindigkeit 30 km/h', 'Fussgänger haben überall Vortritt', 'In der Regel gilt der Rechtsvortritt'], [0, 2],
-    'In Tempo-30-Zonen gilt in der Regel Rechtsvortritt. Fussgänger dürfen überall queren, haben aber keinen Vortritt.', 'zone30');
+    'In Tempo-30-Zonen gilt in der Regel Rechtsvortritt. Fussgänger dürfen überall queren, haben aber keinen Vortritt.', '2.59.1');
   q('tempo', 'Was gilt in einer Begegnungszone?',
     ['Höchstgeschwindigkeit 20 km/h', 'Fussgänger haben Vortritt, dürfen Fahrzeuge aber nicht unnötig behindern', 'Parkieren ist überall erlaubt'], [0, 1],
     'In der Begegnungszone: max. 20 km/h, Fussgänger mit Vortritt. Parkieren nur an signalisierten oder markierten Stellen.');
   q('tempo', 'Welche Geschwindigkeit ist bei diesem Signal erlaubt?',
-    ['Genau 80 km/h', 'Höchstens 80 km/h, aber den Verhältnissen angepasst', 'Mindestens 80 km/h'], [1],
-    'Signalisierte Höchstgeschwindigkeiten sind Obergrenzen. Bei schlechten Verhältnissen musst du langsamer fahren.', 'tempo80');
+    ['Genau 60 km/h', 'Höchstens 60 km/h, aber den Verhältnissen angepasst', 'Mindestens 60 km/h'], [1],
+    'Signalisierte Höchstgeschwindigkeiten sind Obergrenzen, die nur bei günstigen Verhältnissen gefahren werden dürfen.', '2.30');
   q('tempo', 'Was bedeutet dieses Signal?',
     ['Ab hier gilt wieder die allgemeine Höchstgeschwindigkeit', 'Ab hier gilt 60 km/h', 'Mindestgeschwindigkeit 60 km/h'], [0],
-    'Ende der signalisierten Höchstgeschwindigkeit: danach gelten die allgemeinen Höchstgeschwindigkeiten (z.B. 80 km/h ausserorts).', 'ende_tempo60');
+    'Ende der signalisierten Höchstgeschwindigkeit: danach gelten wieder die allgemeinen Höchstgeschwindigkeiten (z.B. 80 km/h ausserorts).', '2.53');
 
   // ---------------- Vortritt ----------------
   q('vortritt', 'Wer hat an einer Verzweigung ohne Signale und Markierungen Vortritt?',
@@ -145,16 +145,16 @@
     'Ohne Signalisation gilt der Rechtsvortritt.');
   q('vortritt', 'Was musst du bei diesem Signal tun?',
     ['An der Haltelinie anhalten, auch wenn niemand kommt', 'Nur anhalten, wenn Verkehr kommt', 'Dem Verkehr auf der Querstrasse den Vortritt gewähren'], [0, 2],
-    'Beim Stop ist Anhalten immer Pflicht, danach Vortritt gewähren.', 'stop');
+    'Beim Stop ist Anhalten immer Pflicht, danach Vortritt gewähren.', '3.01');
   q('vortritt', 'Was bedeutet dieses Signal?',
     ['Dem Querverkehr Vortritt gewähren, anhalten nur wenn nötig', 'Immer anhalten', 'Hier gilt Rechtsvortritt'], [0],
-    '«Kein Vortritt»: Vortritt gewähren, anhalten nur wenn nötig (Wartelinie).', 'kein_vortritt');
+    '«Kein Vortritt»: Vortritt gewähren, anhalten nur wenn nötig (Wartelinie).', '3.02');
   q('vortritt', 'Was bedeutet dieses Signal?',
     ['Ich fahre auf einer Hauptstrasse und habe an Verzweigungen Vortritt', 'Achtung Kreuzung mit Rechtsvortritt', 'Ende des Vortritts'], [0],
-    'Signal «Hauptstrasse».', 'hauptstrasse');
+    'Signal «Hauptstrasse».', '3.03');
   q('vortritt', 'Was bedeutet dieses Signal?',
     ['Ende der Hauptstrasse, der Vortritt wird anders geregelt', 'Beginn der Hauptstrasse', 'Fahrverbot'], [0],
-    'Nach dem Ende der Hauptstrasse gilt meist wieder der Rechtsvortritt.', 'ende_hauptstrasse');
+    '«Ende der Hauptstrasse»: An den folgenden Verzweigungen gilt wieder der Rechtsvortritt.', '3.04');
   q('vortritt', 'Du willst an einer Verzweigung links abbiegen. Ein Fahrzeug kommt dir entgegen und fährt geradeaus. Wer hat Vortritt?',
     ['Das entgegenkommende Fahrzeug', 'Ich, weil ich zuerst blinke', 'Wer zuerst bei der Verzweigung ist'], [0],
     'Linksabbiegende müssen dem Gegenverkehr den Vortritt lassen.');
@@ -184,19 +184,19 @@
     'Fussgänger haben Vortritt, wenn sie auf dem Streifen sind oder davor warten und ersichtlich queren wollen.');
   q('vortritt', 'Was kündigt dieses Signal an?',
     ['Eine Verzweigung, an der ich Vortritt habe', 'Eine Verzweigung mit Rechtsvortritt', 'Eine Kreuzung mit Stop'], [0],
-    '«Verzweigung mit Strasse ohne Vortritt»: Die Seitenstrassen haben keinen Vortritt, du hast Vortritt.', 'strasse_ohne_vortritt');
+    '«Verzweigung mit Strasse ohne Vortritt»: Die Seitenstrassen haben keinen Vortritt, du hast Vortritt.', '3.05');
   q('vortritt', 'Was kündigt dieses Signal an?',
     ['Eine Verzweigung mit Rechtsvortritt', 'Einen Bahnübergang', 'Eine Verzweigung, an der ich Vortritt habe'], [0],
-    'An der angekündigten Verzweigung gilt der Rechtsvortritt.', 'rechtsvortritt');
+    'An der angekündigten Verzweigung gilt der Rechtsvortritt.', '3.06');
   q('vortritt', 'Auf einer schmalen Bergstrasse ist das Kreuzen nicht möglich. Wer muss grundsätzlich zurückfahren (bei Fahrzeugen gleicher Art)?',
     ['Das talwärts fahrende Fahrzeug', 'Das bergwärts fahrende Fahrzeug', 'Immer das Fahrzeug, das von rechts kommt'], [0],
     'Grundsätzlich muss das talwärts fahrende Fahrzeug zurückfahren, ausser das bergwärts fahrende ist näher bei einer Ausweichstelle.');
   q('vortritt', 'Was hat den höchsten Rang?',
     ['Weisungen der Polizei', 'Lichtsignale', 'Signale und Markierungen'], [0],
     'Rangordnung: Polizei → Lichtsignale → Signale/Markierungen → allgemeine Regeln.');
-  q('vortritt', 'Was kündigt dieses Signal an?',
-    ['Einen Kreisverkehr', 'Eine Umleitung', 'Eine Wendestelle'], [0],
-    'Gefahrensignal «Kreisverkehr». Im Kreisel fährt man im Gegenuhrzeigersinn.', 'kreisverkehr_gefahr');
+  q('vortritt', 'Was bedeutet dieses Signal vor einer Verengung?',
+    ['Ich muss dem Gegenverkehr den Vortritt lassen', 'Ich habe Vortritt vor dem Gegenverkehr', 'Einbahnverkehr in beide Richtungen'], [0],
+    '«Dem Gegenverkehr Vortritt lassen»: Wer in Richtung des roten Pfeils fährt, wartet. Am anderen Ende steht «Vortritt vor dem Gegenverkehr».', '3.09');
 
   // ---------------- Signale, Markierungen, Lichtsignale ----------------
   q('signale', 'Das Lichtsignal wechselt von Grün auf Gelb. Was tust du?',
@@ -219,7 +219,7 @@
     'Grün = Autobahn/Autostrasse, Blau = Hauptstrasse, Weiss = Nebenstrasse.');
   q('signale', 'Was bedeutet diese blaue Ortstafel?',
     ['Beginn einer Ortschaft an einer Hauptstrasse', 'Beginn der Autobahn', 'Parkplatz'], [0],
-    'Blaue Ortstafeln stehen an Hauptstrassen, weisse an Nebenstrassen.', 'ortstafel');
+    'Blaue Ortstafeln stehen an Hauptstrassen, weisse an Nebenstrassen.', '4.27');
   q('signale', 'Darfst du eine ununterbrochene weisse Längslinie (Sicherheitslinie) überfahren?',
     ['Nein', 'Ja, zum Überholen eines Velos', 'Ja, wenn kein Gegenverkehr kommt'], [0],
     'Sicherheitslinien dürfen weder überfahren noch überquert werden.');
@@ -230,56 +230,56 @@
     ['Sie dürfen nicht befahren werden', 'Sie dürfen zum Parkieren benützt werden', 'Sie dürfen zum Überholen befahren werden'], [0],
     'Sperrflächen dürfen nicht befahren werden.');
   q('signale', 'Welche Aussagen zu Quermarkierungen sind richtig?',
-    ['Die ununterbrochene Haltelinie gehört zum Signal «Stop»', 'Die unterbrochene Wartelinie gehört zum Signal «Kein Vortritt»', 'Die Wartelinie verpflichtet immer zum Anhalten'], [0, 1],
+    ['Die ununterbrochene Haltelinie gehört zum Signal «Stop»', 'Die Wartelinie (Reihe weisser Dreiecke) gehört zum Signal «Kein Vortritt»', 'Die Wartelinie verpflichtet immer zum Anhalten'], [0, 1],
     'An der Haltelinie (Stop) muss man immer anhalten, an der Wartelinie nur wenn nötig.');
   q('signale', 'Welche Farbe haben Fussgängerstreifen in der Schweiz?',
     ['Gelb', 'Weiss', 'Rot'], [0], 'In der Schweiz sind Fussgängerstreifen gelb.');
   q('signale', 'Was bedeutet eine gelbe ununterbrochene Linie am Fahrbahnrand?',
     ['Halten verboten', 'Parkieren erlaubt', 'Velostreifen'], [0],
-    'Gelbe ununterbrochene Linie = Halten verboten. Gelbe unterbrochene Linie = Parkieren verboten.');
-  q('signale', 'Was bedeutet eine gelbe unterbrochene Linie am Fahrbahnrand?',
+    'Gelbe ununterbrochene Linie am Fahrbahnrand = Halten verboten. Gelbe Linie mit Kreuzen = Parkieren verboten.', '6.25');
+  q('signale', 'Was bedeutet diese gelbe Markierung mit Kreuzen am Fahrbahnrand?',
     ['Parkieren verboten', 'Halten verboten', 'Parkieren nur mit Parkscheibe'], [0],
-    'Gelbe unterbrochene Linie = Parkieren verboten (Halten ist erlaubt).');
+    'Parkverbotslinie (gelb, durchbrochen durch Kreuze): Parkieren verboten, kurzes Halten ist erlaubt.', '6.22');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Einfahrt verboten', 'Allgemeines Fahrverbot in beiden Richtungen', 'Halten verboten'], [0],
-    'Einfahrt verboten, z.B. am Ende einer Einbahnstrasse.', 'einfahrt_verboten');
+    'Einfahrt verboten, z.B. am Ende einer Einbahnstrasse.', '2.02');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Allgemeines Fahrverbot in beiden Richtungen', 'Einfahrt verboten', 'Ende aller Verbote'], [0],
-    'Verbot für alle Fahrzeuge (auch Velos) in beiden Richtungen.', 'fahrverbot');
+    'Verbot für alle Fahrzeuge (auch Velos) in beiden Richtungen.', '2.01');
   q('signale', 'Was bedeutet dieses Signal?',
-    ['Überholen von Motorwagen verboten', 'Überholen erlaubt, wenn die Strasse übersichtlich ist', 'Gilt nur für Lastwagen'], [0],
-    'Signal «Überholen verboten».', 'ueberholverbot');
+    ['Mehrspurige fahrende Motorfahrzeuge dürfen nicht überholt werden', 'Überholen erlaubt, wenn die Strasse übersichtlich ist', 'Gilt nur für Lastwagen'], [0],
+    '«Überholen verboten»: Keine mehrspurigen Motorfahrzeuge und Strassenbahnen überholen. Erlaubt bleibt z.B. das Überholen von Velos, Motorrädern und Traktoren (bis 30 km/h).', '2.44');
   q('signale', 'Was ist bei diesem Signal erlaubt?',
     ['Kurzes Halten zum Ein- und Aussteigenlassen', 'Parkieren für höchstens 1 Stunde', 'Nichts, auch Halten ist verboten'], [0],
-    '«Parkieren verboten»: Halten (Ein-/Aussteigenlassen, Güterumschlag) ist erlaubt.', 'parkverbot');
+    '«Parkieren verboten»: Halten (Ein-/Aussteigenlassen, Güterumschlag) ist erlaubt.', '2.50');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Halten verboten', 'Parkieren verboten, Halten erlaubt', 'Durchfahrt verboten'], [0],
-    '«Halten verboten»: kein freiwilliges Halten. Verkehrsbedingtes Anhalten bleibt erlaubt.', 'halteverbot');
+    '«Halten verboten»: kein freiwilliges Halten. Verkehrsbedingtes Anhalten bleibt erlaubt.', '2.49');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Einbahnstrasse', 'Vorgeschriebene Fahrtrichtung geradeaus', 'Autobahn'], [0],
-    'Blaues quadratisches Hinweissignal mit Pfeil = Einbahnstrasse.', 'einbahn');
+    'Blaues quadratisches Hinweissignal mit Pfeil = Einbahnstrasse.', '4.08');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Vorgeschriebene Fahrtrichtung geradeaus', 'Einbahnstrasse', 'Vortritt vor dem Gegenverkehr'], [0],
-    'Rundes blaues Gebotssignal: nur geradeaus weiterfahren.', 'geradeaus');
+    'Rundes blaues Gebotssignal: nur geradeaus weiterfahren.', '2.36');
   q('signale', 'Was bedeutet dieses Signal?',
-    ['Sackgasse', 'Parkplatz', 'Einfahrt verboten'], [0], 'Signal «Sackgasse»: keine Durchfahrt.', 'sackgasse');
+    ['Sackgasse', 'Parkplatz', 'Einfahrt verboten'], [0], 'Signal «Sackgasse»: keine Durchfahrt.', '4.09');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Hindernis rechts umfahren', 'Abbiegen nach rechts verboten', 'Einbahnstrasse nach rechts'], [0],
-    'Das Hindernis muss rechts umfahren werden.', 'hindernis_rechts');
+    'Das Hindernis muss rechts umfahren werden.', '2.34');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Kreisverkehrsplatz, im Gegenuhrzeigersinn fahren', 'Wendestelle', 'Umleitung'], [0],
-    'Im Kreisverkehr wird im Gegenuhrzeigersinn gefahren.', 'kreisel');
+    'Im Kreisverkehr wird im Gegenuhrzeigersinn gefahren.', '2.41.1');
   q('signale', 'Was kündigt dieses Signal an?',
-    ['Eine Lichtsignalanlage', 'Einen Bahnübergang', 'Eine Baustelle'], [0], 'Gefahrensignal «Lichtsignale».', 'lichtsignale');
+    ['Eine Lichtsignalanlage', 'Einen Bahnübergang', 'Eine Baustelle'], [0], 'Gefahrensignal «Lichtsignale».', '1.27');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Andere Gefahren', 'Achtung Fussgänger', 'Halt'], [0],
-    'Warnt vor Gefahren ohne eigenes Signal, oft mit Zusatztafel.', 'andere_gefahren');
+    'Warnt vor Gefahren ohne eigenes Signal, oft mit Zusatztafel.', '1.30');
   q('signale', 'Was kündigt dieses Signal an?',
     ['Gegenverkehr', 'Einbahnstrasse', 'Zweispurige Fahrbahn in meiner Richtung'], [0],
-    'Ab hier ist mit Gegenverkehr zu rechnen.', 'gegenverkehr');
+    'Ab hier ist mit Gegenverkehr zu rechnen.', '1.26');
   q('signale', 'Was bedeutet dieses Signal?',
     ['Bahnübergang', 'Kreuzung mit Rechtsvortritt', 'Halten verboten'], [0],
-    'Andreaskreuz: unmittelbar vor einem Bahnübergang. Der Zug hat immer Vortritt.', 'andreaskreuz');
+    'Andreaskreuz: unmittelbar vor einem Bahnübergang. Der Zug hat immer Vortritt.', '3.22');
   q('signale', 'Was bedeuten blau markierte Parkfelder?',
     ['Blaue Zone: Parkscheibe zu den geltenden Zeiten nötig', 'Nur für Menschen mit Behinderung', 'Gratis und unbeschränkt parkieren'], [0],
     'Blaue Felder gehören zur Blauen Zone.');
@@ -287,9 +287,9 @@
     ['Sie sind für bestimmte Berechtigte reserviert', 'Sie gehören zur Blauen Zone', 'Hier darf jeder unbeschränkt parkieren'], [0],
     'Gelbe Felder sind reserviert (z.B. privat, Taxi), Zusatzangaben beachten.');
   q('signale', 'Was bedeutet dieses Signal?',
-    ['Beginn der Autobahn', 'Autobahnende', 'Brücke'], [0], 'Grünes Hinweissignal «Autobahn».', 'autobahn');
+    ['Beginn der Autobahn', 'Autobahnende', 'Brücke'], [0], 'Grünes Hinweissignal «Autobahn».', '4.01');
   q('signale', 'Was bedeutet dieses Signal?',
-    ['Parkieren gestattet', 'Polizei', 'Pannenstreifen'], [0], 'Signal «Parkieren gestattet».', 'parkieren');
+    ['Parkieren gestattet', 'Polizei', 'Pannenstreifen'], [0], 'Signal «Parkieren gestattet».', '4.17');
   q('signale', 'Wann dürfen Velofahrende bei Rot rechts abbiegen?',
     ['Nur wo dies mit einer Zusatztafel ausdrücklich erlaubt ist', 'Immer', 'Nie, ohne Ausnahme'], [0],
     'Seit 2021 kann Rechtsabbiegen bei Rot für Velos mit einer Zusatztafel erlaubt werden.');
@@ -329,12 +329,12 @@
   q('parkieren', 'Was versteht man unter «Halten»?',
     ['Freiwilliges Anhalten zum Ein- oder Aussteigenlassen von Personen oder zum Güterumschlag', 'Abstellen des Fahrzeugs für längere Zeit', 'Anhalten vor einem Rotlicht'], [0],
     'Anhalten vor Rotlicht oder im Stau ist verkehrsbedingtes Anhalten, kein Halten.');
-  q('parkieren', 'Wie nahe vor einem Fussgängerstreifen ist das Halten verboten (wenn keine Markierung vorhanden ist)?',
+  q('parkieren', 'Wie nahe vor einem Fussgängerstreifen ist das Halten verboten (wenn keine Halteverbotslinie markiert ist)?',
     ['Näher als 5 m', 'Näher als 2 m', 'Näher als 20 m'], [0],
     'Auf Fussgängerstreifen und, ohne Markierung, näher als 5 m davor ist das Halten verboten.');
-  q('parkieren', 'Wie nahe an der Querfahrbahn einer Verzweigung ist Parkieren verboten?',
+  q('parkieren', 'Wie nahe vor und nach einer Verzweigung (gemessen ab der Querfahrbahn) ist sogar das Halten verboten?',
     ['Näher als 5 m', 'Näher als 1 m', 'Näher als 50 m'], [0],
-    'Bei Verzweigungen ist das Parkieren näher als 5 m von der Querfahrbahn verboten.');
+    'Auf Verzweigungen sowie näher als 5 m vor und nach der Querfahrbahn ist das freiwillige Halten und damit auch das Parkieren verboten (Art. 18 VRV).');
   q('parkieren', 'Was gilt näher als 10 m vor und nach einer Haltestellentafel des öffentlichen Verkehrs?',
     ['Halten nur zum Ein- und Aussteigenlassen von Personen', 'Parkieren ist erlaubt', 'Güterumschlag ist erlaubt'], [0],
     'Im Bereich von 10 m vor und nach Haltestellentafeln darf man nur zum Ein- und Aussteigenlassen von Personen halten.');
@@ -363,8 +363,8 @@
     ['Auf der rechten Seite in Fahrtrichtung', 'Auf der linken Seite, wenn dort mehr Platz ist', 'In der Fahrbahnmitte'], [0],
     'Grundsätzlich wird am rechten Fahrbahnrand gehalten und parkiert.');
   q('parkieren', 'Ist Halten auf der Autobahn erlaubt?',
-    ['Nein, ausser in Notfällen', 'Ja, auf dem Pannenstreifen für kurze Telefonate', 'Ja, für höchstens 3 Minuten'], [0],
-    'Auf Autobahnen und Autostrassen ist das Halten nur in Notfällen erlaubt.');
+    ['Nein, ausser für einen Nothalt oder auf signalisierten Parkplätzen', 'Ja, auf dem Pannenstreifen für kurze Telefonate', 'Ja, für höchstens 3 Minuten'], [0],
+    'Pannenstreifen und Abstellplätze nur für Nothalte; sonst nur auf signalisierten Parkplätzen halten (Art. 36 VRV).');
 
   // ---------------- Autobahn ----------------
   q('autobahn', 'Wie lange ist die Autobahnvignette gültig?',
@@ -378,10 +378,10 @@
     'Der Pannenstreifen ist nur für Pannen und Notfälle da (oder wenn er signalisiert freigegeben ist).');
   q('autobahn', 'Wo bildest du auf einer Autobahn mit zwei Fahrstreifen in deiner Richtung die Rettungsgasse?',
     ['Zwischen dem linken und dem rechten Fahrstreifen', 'Auf dem Pannenstreifen', 'Links neben dem linken Fahrstreifen'], [0],
-    'Die Rettungsgasse liegt zwischen dem linken und dem rechts daneben liegenden Fahrstreifen.');
+    'Die Rettungsgasse liegt zwischen dem äussersten linken und dem rechts daneben liegenden Fahrstreifen.');
   q('autobahn', 'Wann musst du eine Rettungsgasse bilden?',
-    ['Sobald der Verkehr stockt oder stillsteht', 'Erst wenn ein Einsatzfahrzeug hinter mir ist', 'Nur wenn die Polizei es anordnet'], [0],
-    'Seit 2021 Pflicht: Bei stockendem Verkehr frühzeitig die Rettungsgasse bilden, nicht erst beim Herannahen des Einsatzfahrzeugs.');
+    ['Sobald die Fahrzeuge nur noch im Schritttempo fahren oder stillstehen', 'Erst wenn ein Einsatzfahrzeug hinter mir ist', 'Nur wenn die Polizei es anordnet'], [0],
+    'Auf Autobahnen und Autostrassen mit mindestens zwei Fahrstreifen pro Richtung: Rettungsgasse bilden, sobald Schritttempo oder Stillstand herrscht, nicht erst beim Herannahen des Einsatzfahrzeugs (Art. 36 Abs. 7 VRV).');
   q('autobahn', 'Du hast deine Ausfahrt verpasst. Was tust du?',
     ['Bis zur nächsten Ausfahrt weiterfahren', 'Auf dem Pannenstreifen zurücksetzen', 'Über den Mittelstreifen wenden'], [0],
     'Wenden und Rückwärtsfahren sind auf der Autobahn verboten.');
@@ -435,8 +435,8 @@
     ['Beim Kreuzen mit anderen Verkehrsteilnehmenden', 'Beim Hinterherfahren in kurzem Abstand', 'Nie, Fernlicht ist nachts immer Pflicht'], [0, 1],
     'Fernlicht darf niemanden blenden.');
   q('licht', 'Wann darfst du die Nebelschlussleuchte einschalten?',
-    ['Bei einer Sichtweite unter 50 m', 'Immer bei Regen', 'Nachts auf der Autobahn'], [0],
-    'Die Nebelschlussleuchte blendet nachfolgende Fahrzeuge und ist nur bei Sichtweiten unter 50 m erlaubt.');
+    ['Wenn die Sicht wegen Nebel, Schneetreiben oder starkem Regen erheblich eingeschränkt ist', 'Immer, sobald es regnet', 'Nachts auf der Autobahn'], [0],
+    'Nebellichter und Nebelschlusslicht nur bei erheblich eingeschränkter Sicht wegen Nebel, Schneetreiben oder starkem Regen (Art. 30 VRV). Sonst blenden sie.');
   q('licht', 'Welches Licht brauchst du im Tunnel?',
     ['Abblendlicht', 'Tagfahrlicht genügt', 'Fernlicht'], [0],
     'In Tunnels ist Abblendlicht nötig, weil beim Tagfahrlicht die Rücklichter oft nicht leuchten.');
@@ -493,13 +493,13 @@
   // ---------------- Partner ----------------
   q('partner', 'Was gilt für Velostreifen?',
     ['Velostreifen mit ununterbrochener Linie dürfen nicht befahren werden', 'Velostreifen mit unterbrochener Linie dürfen befahren werden, wenn Velofahrende nicht behindert werden', 'Auf Velostreifen darf man kurz parkieren'], [0, 1],
-    'Velostreifen mit unterbrochener Linie nur, wenn die Fahrbahn schmal ist und Velos nicht behindert werden.');
+    'Radstreifen mit unterbrochener Linie dürfen befahren werden, wenn der Veloverkehr nicht behindert wird (Art. 40 VRV). Parkieren auf Radstreifen ist verboten.');
   q('partner', 'Ein 10-jähriges Kind fährt mit dem Velo auf dem Trottoir. Es gibt keinen Radweg oder Velostreifen. Ist das erlaubt?',
     ['Ja, Kinder bis 12 Jahre dürfen das, mit Rücksicht auf Fussgänger', 'Nein, Velos gehören immer auf die Fahrbahn', 'Nur in Begleitung Erwachsener'], [0],
     'Seit 2021 dürfen Kinder bis 12 Jahre auf dem Trottoir Velo fahren, wenn kein Radweg oder Velostreifen vorhanden ist.');
-  q('partner', 'Eine Person mit weissem Stock will die Fahrbahn überqueren. Was tust du?',
-    ['Anhalten', 'Hupen, damit sie weiss, dass ich komme', 'Vorsichtig an ihr vorbeifahren'], [0],
-    'Blinde mit weissem Stock oder Blindenhund, die die Fahrbahn queren wollen, haben Vortritt.');
+  q('partner', 'Eine blinde Person hält ihren weissen Stock hoch, um zu zeigen, dass sie die Fahrbahn überqueren will. Was tust du?',
+    ['Anhalten und ihr den Vortritt gewähren', 'Hupen, damit sie weiss, dass ich komme', 'Vorsichtig an ihr vorbeifahren'], [0],
+    'Unbegleiteten Blinden ist der Vortritt stets zu gewähren, wenn sie durch Hochhalten des weissen Stocks anzeigen, dass sie queren wollen (Art. 6 VRV).');
   q('partner', 'Was gilt für Fussgänger in einer Tempo-30-Zone?',
     ['Sie dürfen die Fahrbahn überall überqueren', 'Sie haben dabei keinen Vortritt', 'Sie haben überall Vortritt'], [0, 1],
     'In der Tempo-30-Zone dürfen Fussgänger überall queren, haben aber keinen Vortritt (anders als in der Begegnungszone).');
@@ -573,5 +573,128 @@
   q('massnahmen', 'Ab wie vielen km/h Überschreitung (netto) ausserorts droht eine schwere Widerhandlung?',
     ['Ab 30 km/h', 'Ab 20 km/h', 'Ab 40 km/h'], [0], 'Ausserorts/Autostrasse ab 30 km/h: schwer.');
 
+  // ---------------- Weitere Signalfragen (offizielle Signalbilder) ----------------
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Ab hier gilt die allgemeine Höchstgeschwindigkeit 50 km/h im ganzen Ort', 'Höchstens 50 km/h nur bis zur nächsten Verzweigung', 'Empfohlene Geschwindigkeit 50 km/h'], [0],
+    '«Höchstgeschwindigkeit 50 generell» gilt im ganzen dicht bebauten Gebiet bis zum Signal «Ende der Höchstgeschwindigkeit 50 generell».', '2.30.1');
+  q('signale', 'Was gilt nach diesem Signal (sofern nichts anderes signalisiert ist)?',
+    ['Höchstens 80 km/h', 'Höchstens 100 km/h', 'Keine Geschwindigkeitsbeschränkung'], [0],
+    '«Ende der Höchstgeschwindigkeit 50 generell»: Ausserorts gilt die allgemeine Höchstgeschwindigkeit von 80 km/h.', '2.53.1');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Mindestgeschwindigkeit 30 km/h', 'Höchstgeschwindigkeit 30 km/h', 'Empfohlene Geschwindigkeit 30 km/h'], [0],
+    'Blaues rundes Gebotssignal mit Zahl = Mindestgeschwindigkeit. Wer nicht so schnell fahren kann oder darf, darf hier nicht weiterfahren.', '2.31');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Überholverbot nur für Lastwagen', 'Überholverbot für alle Fahrzeuge', 'Lastwagen dürfen nicht überholt werden'], [0],
+    '«Überholen für Lastwagen verboten»: Gilt für schwere Motorwagen zum Sachentransport. Personenwagen dürfen überholen.', '2.45');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Das Überholverbot ist aufgehoben', 'Überholen ist verboten', 'Ende aller Beschränkungen'], [0],
+    '«Ende des Überholverbotes».', '2.55');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Mehrere zuvor signalisierte Beschränkungen sind aufgehoben', 'Ende der Autobahn', 'Ab hier gibt es keine Höchstgeschwindigkeit'], [0],
+    '«Freie Fahrt»: Es gelten wieder die allgemeinen Verkehrsregeln, also auch die allgemeinen Höchstgeschwindigkeiten.', '2.58');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Verbot für Motorwagen', 'Verbot für Motorräder', 'Parkverbot für Personenwagen'], [0],
+    '«Verbot für Motorwagen»: gilt für alle mehrspurigen Motorfahrzeuge, nicht aber für Motorfahrräder.', '2.03');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Verbot für Lastwagen', 'Achtung Lastwagenverkehr', 'Überholverbot für Lastwagen'], [0],
+    '«Verbot für Lastwagen»: gilt für schwere Motorwagen zum Sachentransport.', '2.07');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Wenden verboten', 'Linksabbiegen verboten', 'Kreisverkehr'], [0], '«Wenden verboten».', '2.46');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Linksabbiegen verboten', 'Wenden verboten', 'Einbahnstrasse nach links'], [0], '«Abbiegen nach links verboten».', '2.43');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['An dieser Stelle muss rechts abgebogen werden', 'Rechtsabbiegen verboten', 'Rechtskurve'], [0],
+    '«Rechtsabbiegen»: Blaues Gebotssignal, du musst in Pfeilrichtung abbiegen.', '2.37');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Schneeketten obligatorisch', 'Winterreifen empfohlen', 'Achtung Glatteis'], [0],
+    'Weiterfahrt nur mit Schneeketten an mindestens zwei Antriebsrädern derselben Achse.', '2.48');
+  q('signale', 'Was gilt in dieser Zone?',
+    ['Höchstgeschwindigkeit 20 km/h', 'Fussgänger haben Vortritt, dürfen Fahrzeuge aber nicht unnötig behindern', 'Parkieren ist überall erlaubt'], [0, 1],
+    'Begegnungszone: 20 km/h, Fussgänger mit Vortritt, Parkieren nur auf gekennzeichneten Stellen.', '2.59.5');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Gemeinsamer Weg für Velos und Fussgänger', 'Velos und Fussgänger verboten', 'Velos müssen schieben'], [0],
+    'Velofahrende müssen hier auf Fussgänger besonders Rücksicht nehmen.', '2.63.1');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Radweg: für Velos und Mofas obligatorisch, für Autos verboten', 'Velos verboten', 'Velo-Parkplatz'], [0],
+    'Radfahrer und Motorfahrradfahrer müssen den Radweg benützen; andere Fahrzeuge dürfen ihn nicht befahren.', '2.60');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Einbahnstrasse, in der Velos auch entgegen fahren dürfen', 'Velos verboten', 'Radweg rechts'], [0],
+    'Mit Velo-Gegenverkehr rechnen!', '4.08.1');
+  q('signale', 'Wovor warnt dieses Signal?',
+    ['Vor Schleudergefahr (glatte Fahrbahn)', 'Vor einer kurvenreichen Strecke', 'Vor einem betrunkenen Fahrer'], [0],
+    'Schleudergefahr: glatter Belag, Spurrillen oder Vereisung.', '1.05');
+  q('signale', 'Wovor warnt dieses Signal?',
+    ['Vor einem Bahnübergang mit Schranken', 'Vor einer Baustelle', 'Vor einer Zollstelle'], [0],
+    'Vorsignal «Schranken».', '1.15');
+  q('signale', 'Wovor warnt dieses Signal?',
+    ['Vor einem Bahnübergang ohne Schranken', 'Vor einer Tramstrecke', 'Vor einer Autobahneinfahrt'], [0],
+    'Vorsignal «Bahnübergang ohne Schranken»: mit Blinklicht oder nur Andreaskreuz.', '1.16');
+  q('signale', 'Wovor warnt dieses Signal?',
+    ['Vor Kindern auf der Fahrbahn', 'Vor einem Fussgängerstreifen', 'Vor einer Fussgängerzone'], [0],
+    'Steht bei Schulen, Spielplätzen u.ä. Tempo reduzieren und bremsbereit sein.', '1.23');
+  q('signale', 'Wo steht dieses Gefahrensignal ausserorts normalerweise?',
+    ['150–250 m vor der Gefahrenstelle', 'Direkt bei der Gefahrenstelle', '1 km vor der Gefahrenstelle'], [0],
+    'Gefahrensignale stehen ausserorts 150–250 m, innerorts kurz vor der Gefahrenstelle (sonst mit Distanztafel).', '1.14');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Parkieren mit Parkscheibe', 'Parkieren gegen Gebühr', 'Parkhaus'], [0],
+    'Ohne Zeitangabe = Blaue Zone: Werktags 08.00–19.00 Uhr mit Parkscheibe (in der Regel 1 Stunde).', '4.18');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Beginn einer Autostrasse', 'Beginn einer Autobahn', 'Ende der Autostrasse'], [0],
+    'Autostrasse: allgemeine Höchstgeschwindigkeit 100 km/h, nur Motorfahrzeuge, die mind. 80 km/h fahren können und dürfen.', '4.03');
+  q('signale', 'Was bedeutet dieses Signal?',
+    ['Ausstellplatz für langsame Fahrzeuge', 'Parkplatz', 'Abstellplatz für Pannenfahrzeuge'], [0],
+    'Langsame Fahrzeuge weichen hier aus, um das Überholen zu erleichtern. Freiwilliges Halten und Parkieren verboten.', '4.15');
+  q('signale', 'Was zeigt diese Zusatztafel unter «Stop» oder «Kein Vortritt»?',
+    ['Den Verlauf der Hauptstrasse', 'Eine Umleitung', 'Eine Sackgasse'], [0],
+    '«Richtung der Hauptstrasse»: Der breite Strich ist die Hauptstrasse. Ihren Fahrzeugen ist der Vortritt zu lassen.', '5.09');
+  q('signale', 'Was bedeutet diese Markierung?',
+    ['Doppellinie: Von der Seite der Leitlinie her darf man sie überfahren', 'Man darf sie von beiden Seiten überfahren', 'Man darf sie von keiner Seite überfahren'], [0],
+    'Doppellinie (6.04): Wer auf der Seite der Sicherheitslinie fährt, darf nicht hinüber.', '6.04');
+  q('signale', 'Was kündigt diese Markierung (lange Striche, kurze Lücken) an?',
+    ['Eine Sicherheitslinie', 'Einen Parkplatz', 'Das Ende des Überholverbots'], [0],
+    'Vorwarnlinie: Bald beginnt eine Sicherheitslinie, Überholmanöver jetzt nicht mehr beginnen.', '6.05');
+  q('signale', 'Was bedeutet diese Markierung?',
+    ['Sperrfläche: darf nicht befahren werden', 'Parkfläche', 'Darf zum Abbiegen befahren werden'], [0],
+    'Sperrflächen (weiss schraffiert) dürfen nicht befahren werden.', '6.20');
+  q('signale', 'Was bedeutet die gelbe Zickzacklinie?',
+    ['Haltestelle des öffentlichen Verkehrs', 'Halten nur zum Ein- und Aussteigenlassen, ohne den Bus zu behindern', 'Parkplatz für Taxis'], [0, 1],
+    'Zickzacklinie (6.21): Bus-Haltestelle.', '6.21');
+  q('signale', 'Was bedeuten diese Pfeile auf dem Fahrstreifen?',
+    ['Ich darf die Verzweigung nur in Pfeilrichtung befahren', 'Es sind nur Empfehlungen', 'Sie gelten nur für Busse'], [0],
+    'Weisse Einspurpfeile sind verbindlich (gelbe Pfeile gelten nur für Busse).', '6.06');
+  q('signale', 'Was zeigt dieses Lichtsignal-System über der Fahrbahn?',
+    ['Rotes Kreuz: Fahrstreifen gesperrt', 'Grüner Pfeil: Fahrstreifen offen', 'Gelber Blinkpfeil: Fahrstreifen behalten'], [0, 1],
+    'Gelb blinkender Schrägpfeil: den Fahrstreifen baldmöglichst in Pfeilrichtung verlassen.', '2.65');
+  q('vortritt', 'Was bedeutet dieses Signal vor einer Verengung?',
+    ['Ich habe Vortritt vor dem Gegenverkehr', 'Ist ein entgegenkommendes Fahrzeug schon in der Verengung, muss ich warten', 'Ich muss immer anhalten'], [0, 1],
+    '«Vortritt vor dem Gegenverkehr» (weisser Pfeil = deine Richtung).', '3.10');
+  q('vortritt', 'Du fährst bei diesem Signal in einen Kreisel. Was gilt?',
+    ['Den Fahrzeugen im Kreis (von links) den Vortritt lassen', 'Beim Einfahren nicht blinken', 'Den einfahrenden Fahrzeugen von rechts den Vortritt lassen'], [0, 1],
+    'Kreisverkehrsplatz mit «Kein Vortritt»: Vortritt den Fahrzeugen im Kreis. Einfahren nicht anzeigen, Verlassen rechts anzeigen.', '2.41.1');
+  q('parkieren', 'Was ist bei diesem Signal verboten?',
+    ['Kurzes Anhalten, um jemanden aussteigen zu lassen', 'Parkieren', 'Verkehrsbedingtes Anhalten im Stau'], [0, 1],
+    '«Halten verboten»: kein freiwilliges Halten und damit auch kein Parkieren. Verkehrsbedingtes Anhalten bleibt erlaubt.', '2.49');
+  q('parkieren', 'Du kommst um 09.10 Uhr (Werktag) in der Blauen Zone an. Wie stellst du die Parkscheibe ein, und bis wann darfst du bleiben?',
+    ['09.30 Uhr, wegfahren bis 10.30 Uhr', '09.10 Uhr, wegfahren bis 10.10 Uhr', '09.00 Uhr, wegfahren bis 10.00 Uhr'], [0],
+    'Pfeil auf den nächsten Strich nach der Ankunft (09.30), Parkdauer 1 Stunde (Anhang 3 SSV).');
+  q('parkieren', 'Du kommst um 12.00 Uhr (Werktag) in der Blauen Zone an. Bis wann darfst du parkieren?',
+    ['Bis 14.30 Uhr', 'Bis 13.00 Uhr', 'Bis 13.30 Uhr'], [0],
+    'Mittagsregel: Bei Ankunft zwischen 11.30 und 13.29 Uhr darfst du bis 14.30 Uhr bleiben.');
+  q('parkieren', 'Du kommst um 18.30 Uhr (Werktag) in der Blauen Zone an. Bis wann darfst du parkieren?',
+    ['Bis 09.00 Uhr am nächsten Morgen', 'Bis 19.30 Uhr', 'Bis 19.00 Uhr'], [0],
+    'Bei Ankunft zwischen 18.00 und 07.59 Uhr darfst du bis 09.00 Uhr bleiben (Scheibe auf den nächsten Strich stellen).');
+  q('parkieren', 'Wo ist das Parkieren ebenfalls verboten?',
+    ['Auf Brücken', 'Näher als 20 m bei Bahnübergängen', 'Auf einem markierten weissen Parkfeld'], [0, 1],
+    'Weitere Parkverbote: auf Brücken, näher als 20 m bei Bahnübergängen, auf und neben Radstreifen (Art. 19 VRV).');
+  q('autobahn', 'Eine Autobahn hat drei Fahrstreifen in deiner Richtung. Du fährst mit Wohnwagen. Was gilt?',
+    ['Ich darf den äussersten linken Fahrstreifen nicht benützen', 'Ich darf höchstens 100 km/h fahren (Anhänger bis 3,5 t)', 'Ich muss immer auf dem mittleren Streifen fahren'], [0, 1],
+    'Den äussersten linken Streifen dürfen nur Fahrzeuge benützen, die schneller als 100 km/h fahren dürfen (Art. 36 Abs. 6 VRV).');
+  q('autobahn', 'Was gilt im Tunnel?',
+    ['Wenden und Rückwärtsfahren sind verboten', 'Halten nur im Notfall, dann Motor abstellen', 'Tagfahrlicht genügt'], [0, 1],
+    'In Tunneln: nicht wenden, nicht rückwärtsfahren, nur im Notfall halten, immer beleuchtet (Abblendlicht).', '4.07');
+
+  q('autobahn', 'Wo liegt die Rettungsgasse auf einer Autobahn mit drei Fahrstreifen in deiner Richtung?',
+    ['Zwischen dem linken und dem mittleren Fahrstreifen', 'Zwischen dem mittleren und dem rechten Fahrstreifen', 'Auf dem Pannenstreifen'], [0],
+    'Immer zwischen dem äussersten linken und dem rechts daneben liegenden Fahrstreifen. Links fahrende weichen nach links, alle anderen nach rechts aus.');
   window.QUESTIONS = Q;
 })();
