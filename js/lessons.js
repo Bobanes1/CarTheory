@@ -12,6 +12,7 @@ window.CATEGORIES = [
   { id: 'alkohol', title: 'Alkohol, Drogen & Fahrfähigkeit', icon: '🍷' },
   { id: 'licht', title: 'Licht, Sicht, Wetter & Winter', icon: '🌨️' },
   { id: 'fahrzeug', title: 'Fahrzeug, Ausrüstung & Sichern', icon: '🚗' },
+  { id: 'technik', title: 'Assistenzsysteme & moderne Technik', icon: '📡' },
   { id: 'partner', title: 'Fussgänger, Velo, ÖV & Kinder', icon: '🚲' },
   { id: 'unfall', title: 'Unfall, Panne & Nothilfe', icon: '🚑' },
   { id: 'massnahmen', title: 'Bussen & Administrativmassnahmen', icon: '⚖️' }
@@ -417,6 +418,64 @@ ${Signs.row([['2.48', 'Schneeketten obligatorisch'], ['2.57', 'Ende des Obligato
 <ul>
   <li>Ladung so sichern, dass niemand gefährdet wird und <b>nichts herunterfallen</b> kann, auch bei einer Vollbremsung.</li>
   <li>Schwere Ladung verlängert den Bremsweg und verändert das Fahrverhalten (evtl. Reifendruck anpassen).</li>
+</ul>`,
+
+  technik: `
+<p>Moderne Autos helfen beim Fahren. Doch <b>verantwortlich bist immer du</b>. Wer sich blind auf die Technik verlässt, fährt unsicherer statt sicherer.</p>
+<h3>Grundregeln (Art. 3 VRV)</h3>
+<ul>
+  <li>Deine <b>Aufmerksamkeit</b> gehört der Strasse und dem Verkehr. Informations- und Kommunikationssysteme (Navi, Bildschirm, Handy) dürfen sie nicht beeinträchtigen.</li>
+  <li>Du darfst die <b>Lenkvorrichtung nicht loslassen</b>, auch nicht mit Spurhalteassistent oder Abstandstempomat.</li>
+  <li>Ausnahmen gibt es nur für den <b>Einparkassistenten</b> und den genehmigten <b>Autobahnpiloten</b> (siehe unten).</li>
+</ul>
+${dgm('sensoren', 'Radar, Kameras und Ultraschall erfassen nur einen Teil der Umgebung. Bei Schnee, Eis, Schmutz, starkem Regen oder Gegenlicht können Systeme ausfallen. Sensoren und Kamerafenster sauber halten.')}
+<h3>Bremsen und Stabilität</h3>
+${dgm('abs', 'Bei einer Vollbremsung mit ABS: Bremspedal kräftig durchtreten und gedrückt halten, auch wenn es vibriert. Gleichzeitig um das Hindernis lenken.')}
+<ul>
+  <li><b>ABS</b> (Antiblockiersystem) verhindert das Blockieren der Räder. Das Auto bleibt <b>lenkbar</b>. Der Bremsweg wird dadurch <b>nicht in jedem Fall kürzer</b>, auf Schnee oder Kies kann er sogar länger sein.</li>
+  <li><b>ESP</b> (Schleuderschutz) bremst einzelne Räder, wenn das Auto auszubrechen droht. Die Physik überlistet es nicht: Wer zu schnell in die Kurve fährt, fliegt trotzdem hinaus.</li>
+  <li>Der <b>Bremsassistent</b> erkennt eine Notbremsung und baut sofort die volle Bremskraft auf.</li>
+</ul>
+<h3>Fahrassistenten</h3>
+<table class="tbl">
+  <tr><th>System</th><th>Was es tut</th><th>Grenzen</th></tr>
+  <tr><td><b>Abstandstempomat</b> (ACC)</td><td>Hält Tempo und Abstand zum Vorderfahrzeug</td><td>Stehende Hindernisse und einscherende Fahrzeuge werden teils spät erkannt. Du bleibst für den Abstand verantwortlich.</td></tr>
+  <tr><td><b>Spurhalteassistent</b></td><td>Warnt oder lenkt zurück, wenn du die Spur verlässt</td><td>Braucht gut sichtbare Markierungen. In Baustellen, bei Schnee oder abgefahrenen Linien unzuverlässig.</td></tr>
+  <tr><td><b>Notbremsassistent</b></td><td>Warnt und bremst bei drohendem Auffahrunfall</td><td>Erkennt nicht alles (z. B. querende Personen in der Nacht). Er ist eine Notfall-Hilfe, kein Ersatz fürs Bremsen.</td></tr>
+  <tr><td><b>Totwinkelwarner</b></td><td>Zeigt Fahrzeuge im toten Winkel an</td><td>Schnelle Fahrzeuge und Velos werden evtl. spät erkannt. <b>Schulterblick bleibt Pflicht.</b></td></tr>
+  <tr><td><b>Verkehrszeichenerkennung</b></td><td>Zeigt erkannte Signale im Cockpit an</td><td>Kann Signale übersehen oder falsch lesen. Massgebend sind die Signale an der Strasse.</td></tr>
+  <tr><td><b>Rückfahrkamera, Parksensoren</b></td><td>Zeigen Hindernisse hinter und neben dem Auto</td><td>Kleine Kinder und tiefe Hindernisse können fehlen. Vor dem Wegfahren und Rückwärtsfahren selbst schauen.</td></tr>
+</table>
+<p>Wer ein Fahrzeug mit unbekannten Assistenten übernimmt (Mietauto, neues Auto), liest zuerst die <b>Bedienungsanleitung</b> und weiss, wie man sie ausschaltet.</p>
+<h3>Einparkassistent (Art. 3 Abs. 3bis VRV)</h3>
+<p>Sieht es das System vor, darfst du beim Parkieren das Lenkrad loslassen und sogar aussteigen (Fernsteuerung per Schlüssel oder App). Du musst das Manöver aber <b>überwachen und bei Bedarf abbrechen</b>.</p>
+<h3>Automatisiertes Fahren (seit 1. März 2025)</h3>
+${dgm('stufen')}
+<p>Die <b>Verordnung über das automatisierte Fahren</b> (VAF, SR 741.59) erlaubt drei Anwendungen:</p>
+<ul>
+  <li><b>Autobahnpilot</b> (Art. 23 VAF): Nur mit einem dafür genehmigten System und nur auf <b>richtungsgetrennten Autobahnen</b>. Ist er nach Anleitung des Herstellers aktiviert, darfst du das Lenkrad loslassen und musst den Verkehr nicht dauernd überwachen.
+    <ul>
+      <li>Du musst aber <b>bereit bleiben</b> und so sitzen, dass du jederzeit selbst übernehmen kannst. Das <b>Sichtfeld</b> muss frei bleiben. Nichts tun, was die Übernahme verzögern könnte (also z. B. nicht schlafen und nicht den Sitz verlassen).</li>
+      <li><b>Sofort übernehmen</b>, wenn das System dich dazu auffordert oder wenn du erkennst (oder erkennen müsstest), dass es nicht mehr sicher und regelkonform fahren kann.</li>
+    </ul>
+  </li>
+  <li><b>Automatisiertes Parkieren</b> (Art. 25 VAF): Das Auto parkiert ohne Fahrer, aber nur auf dafür <b>genehmigten Parkierungsflächen</b> (z. B. in einem Parkhaus).</li>
+  <li><b>Führerlose Fahrzeuge</b> (z. B. Shuttlebusse): nur auf vom Kanton genehmigten Strecken. Eine Operatorin oder ein Operator überwacht sie aus der Ferne (Art. 34 und 44 VAF).</li>
+</ul>
+<p class="note">Die heutigen Fahrassistenten der meisten Autos sind <b>Stufe 2</b>, auch wenn sie «Autopilot» heissen. Hier gilt: Hände am Lenkrad, Blick auf die Strasse.</p>
+<h3>Elektroautos</h3>
+<ul>
+  <li>Bei tiefem Tempo sind sie sehr <b>leise</b>. Fussgänger, Kinder und Sehbehinderte hören sie oft nicht. Deshalb besonders aufmerksam fahren.</li>
+  <li>Sie <b>beschleunigen stark</b>, auch aus dem Stand. Gefühlvoll Gas geben, vor allem auf nasser oder glatter Fahrbahn.</li>
+  <li>Beim Gaswegnehmen bremst das Auto über die <b>Rekuperation</b> (Energierückgewinnung) teils deutlich ab. Daran gewöhnen, damit Nachfolgende nicht überrascht werden.</li>
+  <li>Die Batterie macht sie <b>schwer</b>. Bei einem Unfall wirken grössere Kräfte, und die Ladung (Gewicht) muss beachtet werden.</li>
+  <li><b>Ladekabel</b> so legen, dass niemand darüber stolpert. Bei einem Unfall den Rettungskräften sagen, dass es ein Elektroauto ist.</li>
+</ul>
+<h3>Navi, Handy und Radarwarner</h3>
+<ul>
+  <li>Navi <b>vor der Fahrt</b> programmieren. Während der Fahrt nur kurze Blicke, Eingaben wenn möglich per Sprache oder durch Beifahrende.</li>
+  <li>Telefonieren nur mit <b>Freisprecheinrichtung</b>. Nachrichten lesen und schreiben ist während der Fahrt tabu.</li>
+  <li><b>Radarwarner</b> und andere Geräte gegen Verkehrskontrollen sind verboten: schon das Mitführen wird gebüsst, das Gerät eingezogen. Ebenfalls strafbar: eine App oder ein anderes Gerät zum Warnen vor Kontrollen verwenden und öffentlich vor Kontrollen warnen (Art. 98a SVG).</li>
 </ul>`,
 
   partner: `

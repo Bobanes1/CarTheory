@@ -281,6 +281,49 @@
       return svgWrap(W, H, g, 'Parallele Kolonnen auf der Autobahn');
     },
 
+    pilot: () => {
+      const W = 360, H = 210;
+      let g = `<rect width="${W}" height="${H}" fill="${C.grass}"/><rect x="0" y="60" width="${W}" height="84" fill="${C.road}"/>` +
+        solid(0, 62, W, 62, '#fff', 2) + dash(0, 102, W, 102, '#fff', '14 10') + solid(0, 142, W, 142, '#fff', 2);
+      // Baustelle voraus
+      for (let i = 0; i < 5; i++) g += `<path d="M${270 + i * 16} ${126 - i * 9} l6 -12 l6 12 z" fill="${C.orange}" stroke="#fff" stroke-width="1"/>`;
+      g += `<rect x="300" y="152" width="34" height="34" rx="6" fill="#fff" opacity=".9"/>` + signImg('1.14', 302, 154, 30);
+      g += vehicle(110, 122, 90, 'car', 'blue') + badge(80, 172, 'Du', 'blue') + arrow('M130 122 L220 122', 'blue', true);
+      // Anzeige im Cockpit
+      g += `<g transform="translate(118 8)"><rect width="150" height="40" rx="10" fill="#0d1222"/><circle cx="20" cy="20" r="9" fill="${C.red}"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">!</text>` +
+        `<text x="36" y="17" font-size="10.5" font-weight="800" fill="#fff">Bitte übernehmen</text><text x="36" y="31" font-size="9" fill="#cfd6e4">Hände ans Lenkrad</text></g>`;
+      g += `<path d="M150 48 L130 104" stroke="#0d1222" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+      g += txt(12, 200, 'Autobahnpilot aktiv', { s: 11, w: 700, a: 'start' });
+      return svgWrap(W, H, g, 'Autobahnpilot fordert zur Übernahme auf');
+    },
+
+    totwinkel: () => {
+      const W = 360, H = 200;
+      let g = `<rect width="${W}" height="${H}" fill="${C.grass}"/><rect x="0" y="50" width="${W}" height="100" fill="${C.road}"/>` +
+        solid(0, 52, W, 52, '#fff', 2) + dash(0, 92, W, 92, '#fff', '14 10') + solid(0, 132, W, 132, '#fff', 2.5);
+      // Sichtbereich Spiegel (grün) und toter Winkel (rot)
+      g += `<path d="M150 100 L20 58 L20 88 Z" fill="${C.green}" opacity=".25"/><path d="M150 100 L60 60 L130 60 Z" fill="${C.red}" opacity=".28"/>`;
+      g += vehicle(170, 112, 90, 'car', 'blue', { blink: 'L' }) + badge(170, 162, 'Du', 'blue');
+      g += vehicle(108, 70, 90, 'bike', 'orange') + txt(108, 44, 'Motorrad im toten Winkel', { s: 10 });
+      g += arrow('M195 112 C230 112 240 72 290 72', 'blue', true);
+      g += txt(12, 192, 'grün: im Spiegel sichtbar · rot: toter Winkel', { s: 9.5, a: 'start' });
+      return svgWrap(W, H, g, 'Fahrstreifenwechsel und toter Winkel');
+    },
+
+    parkapp: () => {
+      const W = 360, H = 220;
+      let g = `<rect width="${W}" height="${H}" fill="#c9ccd1"/>`;
+      // Parkfelder
+      for (let i = 0; i < 5; i++) g += `<rect x="${40 + i * 60}" y="20" width="56" height="96" fill="none" stroke="#fff" stroke-width="3"/>`;
+      g += vehicle(68, 66, 0, 'car', 'green') + vehicle(248, 66, 0, 'car', 'violet') + vehicle(308, 66, 0, 'car', 'red');
+      // eigenes Auto parkiert rückwärts ins freie Feld
+      g += vehicle(160, 150, 160, 'car', 'blue') + arrow('M156 132 C152 118 155 100 158 82', 'blue', true);
+      g += person(255, 170, { col: '#1f6fd1' }) + txt(255, 198, 'Du mit dem Handy', { s: 10 });
+      g += `<rect x="266" y="150" width="10" height="16" rx="2" fill="#222"/>`;
+      g += person(176, 100, { col: '#e67e22' }) + txt(92, 132, 'Kind läuft hinter das Auto', { s: 10 }) + arrow('M196 100 L186 100', 'orange');
+      g += txt(12, 212, 'Parkieren per App: Auto fährt ohne Fahrer ins Feld', { s: 10, w: 700, a: 'start' });
+      return svgWrap(W, H, g, 'Einparken per App');
+    },
     bahn: () => {
       const s = straight();
       let g = s.g + dash(0, s.y0 + 36, 360, s.y0 + 36);
@@ -355,7 +398,16 @@
       exp: 'Beim Fahren in parallelen Kolonnen ist das Rechtsvorbeifahren gestattet. Rechtsüberholen durch Ausschwenken und Wiedereinbiegen ist verboten (Art. 8 Abs. 3 VRV). Der Pannenstreifen ist kein Fahrstreifen.' },
     { id: 'c12', type: 'choice', title: 'Bahnübergang', scene: 'bahn', q: 'Am Bahnübergang blinkt das rote Licht, die Schranke ist noch offen. Was tust du?',
       opts: ['Schnell noch überqueren, die Schranke ist offen', 'Anhalten: Rotes Blinklicht bedeutet Halt', 'Langsam überqueren und nach links und rechts schauen'], c: [1],
-      exp: 'Rotes Blinklicht am Bahnübergang bedeutet «Halt» (Art. 93 Abs. 2 SSV), auch wenn die Schranke noch offen ist. Ein Zug nähert sich.' }
+      exp: 'Rotes Blinklicht am Bahnübergang bedeutet «Halt» (Art. 93 Abs. 2 SSV), auch wenn die Schranke noch offen ist. Ein Zug nähert sich.' },
+    { id: 'c13', type: 'choice', title: 'Autobahnpilot', scene: 'pilot', q: 'Der genehmigte Autobahnpilot fährt. Vor einer Baustelle fordert er dich auf, zu übernehmen. Was tust du?',
+      opts: ['Sofort die Hände ans Lenkrad und selbst weiterfahren', 'Noch die Nachricht fertig lesen, das Auto fährt ja', 'Nichts, das System schafft die Baustelle schon'], c: [0],
+      exp: 'Bei einer Übernahmeaufforderung musst du die Fahrzeugbedienung sofort wieder selbst ausüben. Auch bei aktivem Autobahnpilot darfst du nichts tun, was die Übernahme verzögert (Art. 23 Abs. 3 und 4 VAF).' },
+    { id: 'c14', type: 'choice', title: 'Totwinkelwarner', scene: 'totwinkel', q: 'Du willst nach links wechseln. Der Totwinkelwarner leuchtet nicht, im Spiegel siehst du nichts. Was tust du?',
+      opts: ['Sofort wechseln, das System warnt ja sonst', 'Schulterblick: Im toten Winkel kann trotzdem jemand sein', 'Länger blinken und dann ohne Blick wechseln'], c: [1],
+      exp: 'Ein Totwinkelwarner erkennt nicht alles, schnelle Motorräder oder Velos können fehlen. Vor jedem Fahrstreifenwechsel: Spiegel, Schulterblick, blinken. Den Verkehr auf dem anderen Fahrstreifen nicht behindern.' },
+    { id: 'c15', type: 'choice', title: 'Einparken per App', scene: 'parkapp', q: 'Dein Auto parkiert per App selbständig ein. Ein Kind läuft hinter das Auto. Was tust du?',
+      opts: ['Das Manöver sofort abbrechen', 'Nichts, die Sensoren erkennen das Kind sicher', 'Weiterlaufen lassen und dem Kind zurufen'], c: [0],
+      exp: 'Beim Einparkassistenten darfst du aussteigen, wenn das System es vorsieht. Du musst das Manöver aber überwachen und bei Bedarf abbrechen (Art. 3 Abs. 3bis VRV).' }
   ];
 
   function render(cs, state) {

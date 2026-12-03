@@ -696,5 +696,51 @@
   q('autobahn', 'Wo liegt die Rettungsgasse auf einer Autobahn mit drei Fahrstreifen in deiner Richtung?',
     ['Zwischen dem linken und dem mittleren Fahrstreifen', 'Zwischen dem mittleren und dem rechten Fahrstreifen', 'Auf dem Pannenstreifen'], [0],
     'Immer zwischen dem äussersten linken und dem rechts daneben liegenden Fahrstreifen. Links fahrende weichen nach links, alle anderen nach rechts aus.');
+  // ---------------- Assistenzsysteme & moderne Technik ----------------
+  q('technik', 'Dein Auto hat einen Spurhalteassistenten und einen Abstandstempomaten. Beide sind auf der Autobahn eingeschaltet. Was gilt?',
+    ['Ich darf das Lenkrad kurz loslassen, das Auto hält die Spur ja selbst', 'Ich muss das Lenkrad halten und den Verkehr dauernd beobachten', 'Ich bleibe für Abstand und Spur verantwortlich'], [1, 2],
+    'Fahrassistenten unterstützen nur. Die Lenkvorrichtung darf nicht losgelassen werden (Art. 3 Abs. 3 VRV), die Aufmerksamkeit gehört dem Verkehr (Art. 3 Abs. 1 VRV).');
+  q('technik', 'Was bewirkt ABS bei einer Vollbremsung?',
+    ['Die Räder blockieren nicht, das Auto bleibt lenkbar', 'Der Bremsweg ist auf jedem Untergrund kürzer', 'Ich kann gleichzeitig bremsen und einem Hindernis ausweichen'], [0, 2],
+    'ABS verhindert das Blockieren der Räder, so bleibt das Auto lenkbar. Der Bremsweg wird nicht in jedem Fall kürzer, auf Schnee oder Kies kann er sogar länger sein.');
+  q('technik', 'Wie bremst du mit ABS in einer Notsituation richtig?',
+    ['Bremspedal kräftig durchtreten und gedrückt halten, auch wenn es vibriert', 'Stotterbremsen, also immer wieder kurz lösen', 'Nur leicht bremsen, damit das ABS nicht eingreift'], [0],
+    'Mit ABS: voll bremsen und das Pedal gedrückt halten. Das Vibrieren ist normal. Stotterbremsen ist nur ohne ABS sinnvoll.');
+  q('technik', 'Was stimmt zum ESP (Schleuderschutz)?',
+    ['Es hilft, ein Schleudern zu verhindern, indem es einzelne Räder abbremst', 'Mit ESP kann man Kurven schneller durchfahren als ohne', 'Auch mit ESP kann ein Auto bei zu hohem Tempo aus der Kurve fliegen'], [0, 2],
+    'ESP stabilisiert das Fahrzeug, setzt aber die Physik nicht ausser Kraft. Die Geschwindigkeit muss immer den Verhältnissen angepasst sein.');
+  q('technik', 'Dein Totwinkelwarner zeigt beim Fahrstreifenwechsel nichts an. Was tust du?',
+    ['Ich wechsle sofort, das System hat ja nichts erkannt', 'Ich schaue trotzdem in den Spiegel und mache den Schulterblick', 'Ich blinke rechtzeitig'], [1, 2],
+    'Totwinkelwarner erkennen nicht alles, z. B. sehr schnelle Fahrzeuge oder Velos. Spiegel, Schulterblick und Blinken bleiben Pflicht.');
+  q('technik', 'Die Verkehrszeichenerkennung im Cockpit zeigt «80», am Strassenrand steht ein Signal «60». Was gilt?',
+    ['80 km/h, die Anzeige im Auto ist aktueller', '60 km/h, massgebend ist das Signal an der Strasse', 'Der Mittelwert, also 70 km/h'], [1],
+    'Die Verkehrszeichenerkennung kann sich irren. Es gelten immer die Signale an der Strasse.', '2.30');
+  q('technik', 'Bei starkem Schneefall meldet dein Auto «Assistenzsysteme nicht verfügbar». Woran liegt das wahrscheinlich?',
+    ['Schnee oder Eis verdecken Radar- oder Kamerasensoren', 'Das Auto ist defekt und darf nicht mehr fahren', 'Bei Schnee sind Assistenzsysteme verboten'], [0],
+    'Sensoren und Kamerafenster müssen sauber und frei sein. Schnee, Eis, Schmutz oder starker Regen können die Systeme ausser Betrieb setzen.');
+  q('technik', 'Wann darfst du nach Schweizer Recht während der Fahrt das Lenkrad loslassen?',
+    ['Wenn ein genehmigter Autobahnpilot auf einer richtungsgetrennten Autobahn aktiviert ist', 'Wenn der Spurhalteassistent eingeschaltet ist', 'Auf geraden Strassen ohne Verkehr'], [0],
+    'Grundsätzlich darf die Lenkvorrichtung nicht losgelassen werden (Art. 3 Abs. 3 VRV). Ausnahme beim Fahren: ein genehmigter, aktivierter Autobahnpilot auf richtungsgetrennten Autobahnen (Art. 23 VAF).');
+  q('technik', 'Der Autobahnpilot ist aktiviert. Was musst du beachten?',
+    ['Ich muss jederzeit bereit sein, die Fahrzeugbedienung wieder zu übernehmen', 'Ich darf auf den Rücksitz wechseln', 'Das Sichtfeld muss frei bleiben'], [0, 2],
+    'Bei aktiviertem Autobahnpilot musst du den Verkehr nicht dauernd überwachen, aber in einer Position bleiben, in der du jederzeit übernehmen kannst. Das Sichtfeld muss frei bleiben (Art. 23 Abs. 3 VAF).');
+  q('technik', 'Wann musst du beim Autobahnpiloten die Bedienung selbst übernehmen?',
+    ['Sobald mich das System dazu auffordert', 'Sobald ich erkenne, dass das System nicht mehr sicher und regelkonform fahren kann', 'Erst bei der nächsten Ausfahrt'], [0, 1],
+    'Übernehmen musst du bei einer Aufforderung des Systems oder wenn du erkennst bzw. erkennen müsstest, dass die Voraussetzungen nicht mehr gegeben sind (Art. 23 Abs. 4 VAF).');
+  q('technik', 'Dein Auto kann per App selbst einparken, während du daneben stehst. Was gilt?',
+    ['Ich darf aussteigen, wenn das System dies vorsieht', 'Ich muss das Manöver überwachen und bei Bedarf abbrechen', 'Ich darf in der Zwischenzeit einkaufen gehen'], [0, 1],
+    'Beim Einparkassistenten darfst du die Lenkvorrichtung loslassen und aussteigen, sofern das System dies vorsieht. Du musst das Parkieren aber überwachen und nötigenfalls abbrechen (Art. 3 Abs. 3bis VRV).');
+  q('technik', 'Was ist beim Fahren mit einem Elektroauto besonders zu beachten?',
+    ['Bei tiefem Tempo hören Fussgänger das Auto oft nicht', 'Elektroautos dürfen innerorts 60 km/h fahren', 'Es beschleunigt stark, darum gefühlvoll Gas geben'], [0, 2],
+    'Elektroautos sind leise und beschleunigen kräftig. Für sie gelten die gleichen Höchstgeschwindigkeiten wie für alle anderen Autos.');
+  q('technik', 'Was gilt in der Schweiz für Radarwarner?',
+    ['Sie sind erlaubt, wenn sie ausgeschaltet sind', 'Schon das Mitführen ist strafbar, das Gerät wird eingezogen', 'Auch eine Handy-App zum Warnen vor Kontrollen zu verwenden, ist strafbar'], [1, 2],
+    'Geräte gegen Verkehrskontrollen: Einbauen, Mitführen und Verwenden werden gebüsst, die Geräte eingezogen. Strafbar ist auch, andere Geräte (z. B. Handy-Apps) zum Warnen vor Kontrollen zu verwenden (Art. 98a SVG).');
+  q('technik', 'Du willst unterwegs ein neues Ziel ins Navi eingeben. Was ist richtig?',
+    ['An einem geeigneten Ort anhalten oder die Beifahrerin eingeben lassen', 'Bei langsamer Fahrt ist das Eintippen erlaubt', 'Wenn möglich die Sprachsteuerung benützen'], [0, 2],
+    'Informationssysteme dürfen deine Aufmerksamkeit nicht beeinträchtigen (Art. 3 Abs. 1 VRV). Navi möglichst vor der Fahrt programmieren.');
+  q('technik', 'Du fährst rückwärts aus einem Parkfeld. Dein Auto hat eine Rückfahrkamera. Was gilt?',
+    ['Ich verlasse mich ganz auf die Kamera', 'Ich schaue zusätzlich selbst nach hinten und zur Seite', 'Ich fahre nur im Schritttempo rückwärts'], [1, 2],
+    'Kameras und Sensoren zeigen nicht alles, z. B. kleine Kinder oder Querverkehr von der Seite. Rückwärts nur im Schritttempo (Art. 17 Abs. 2 VRV).');
   window.QUESTIONS = Q;
 })();

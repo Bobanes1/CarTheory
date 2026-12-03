@@ -1,6 +1,6 @@
 /* Offline-Cache: App funktioniert nach dem ersten Besuch auch ohne Internet.
    Alle Signalbilder werden beim Installieren mitgeladen. */
-const CACHE = 'cartheory-v5';
+const CACHE = 'cartheory-v6';
 self.window = self;
 importScripts('js/signdata.js');
 const IMAGES = [...new Set((self.SIGNDATA || []).map((s) => 'img/signs/' + s.img))];

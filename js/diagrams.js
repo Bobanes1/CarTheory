@@ -216,6 +216,56 @@
     return svg('0 0 320 170', s, 'Vortritt für Fussgänger am Fussgängerstreifen.');
   };
 
+  // Sensoren eines modernen Autos (von oben)
+  D.sensoren = () => {
+    let s = bg(340, 250) + `<rect x="0" y="60" width="340" height="130" fill="${C.road}"/>` + dashH(0, 340, 125, C.line, '14 10');
+    // Erfassungsbereiche
+    s += `<path d="M196 158 L330 128 L330 188 Z" fill="${C.blue}" opacity=".22"/>`;            // Radar vorne (weit, schmal)
+    s += `<path d="M190 158 L270 110 L270 206 Z" fill="${C.green}" opacity=".25"/>`;          // Kamera (mittel, breit)
+    s += `<path d="M110 146 L20 118 L44 146 Z" fill="${C.orange}" opacity=".35"/><path d="M110 170 L20 198 L44 170 Z" fill="${C.orange}" opacity=".35"/>`; // Totwinkel hinten
+    s += `<ellipse cx="150" cy="158" rx="66" ry="34" fill="none" stroke="${C.red}" stroke-width="1.6" stroke-dasharray="4 4"/>`; // Ultraschall
+    s += car(150, 158, 90, 'blue', { w: 22, h: 72 });
+    s += label(300, 122, 'Radar', { s: 10 }) + label(300, 134, 'bis weit voraus', { s: 9, w: 500 });
+    s += label(248, 222, 'Kamera: Spuren,', { s: 10 }) + label(248, 234, 'Signale, Personen', { s: 10 });
+    s += label(46, 104, 'Totwinkel-', { s: 10 }) + label(46, 116, 'Radar', { s: 10 });
+    s += label(150, 210, 'Ultraschall: nur wenige Meter', { s: 10 });
+    s += label(10, 30, 'Was die Assistenzsysteme «sehen»', { s: 12, w: 700, a: 'start' }) + label(10, 46, 'Schnee, Schmutz und Gegenlicht stören die Sensoren', { s: 10, w: 500, a: 'start' });
+    return svg('0 0 340 250', s, 'Sensoren eines Autos mit Assistenzsystemen.');
+  };
+
+  // ABS: blockierte Räder rutschen geradeaus, mit ABS bleibt das Auto lenkbar
+  D.abs = () => {
+    let s = bg(340, 230) + `<rect x="0" y="20" width="340" height="80" fill="${C.road}"/><rect x="0" y="130" width="340" height="80" fill="${C.road}"/>`;
+    const obst = (y) => `<rect x="262" y="${y - 12}" width="22" height="24" rx="3" fill="${C.orange}" stroke="#7a4a00"/>`;
+    // ohne ABS
+    s += obst(72) + `<path d="M58 72 L250 72" stroke="#1b1b1b" stroke-width="5" opacity=".55" stroke-dasharray="2 3"/>` + car(250, 72, 90, 'red') + car(50, 72, 90, 'red') +
+      label(10, 14, 'Ohne ABS: Räder blockieren, das Auto rutscht geradeaus', { s: 10.5, w: 700, a: 'start' }) + label(170, 96, 'Bremsspur, Lenken wirkungslos', { s: 9.5, w: 500 });
+    // mit ABS
+    s += obst(182) + arrow('M70 182 C150 182 200 150 300 146', 'green') + car(50, 182, 90, 'green') +
+      label(10, 124, 'Mit ABS: Räder drehen weiter, du kannst ausweichen', { s: 10.5, w: 700, a: 'start' }) + label(140, 204, 'Bremse voll drücken und gleichzeitig lenken', { s: 9.5, w: 500 });
+    return svg('0 0 340 230', s, 'Vollbremsung mit und ohne ABS.');
+  };
+
+  // Stufen der Automatisierung
+  D.stufen = () => {
+    const rows = [
+      ['0–1', 'Assistiert', 'z. B. Tempomat, Notbremse', 'Du fährst und überwachst', C.ok],
+      ['2', 'Teilautomatisiert', 'Spurhalten + Abstand zusammen', 'Hände am Lenkrad, du überwachst', C.ok],
+      ['3', 'Autobahnpilot', 'genehmigtes System, nur Autobahn', 'Hände weg erlaubt, übernahmebereit', C.orange],
+      ['4–5', 'Führerlos', 'genehmigte Strecken, mit Operator', 'Kein Fahrer an Bord nötig', C.blue]
+    ];
+    let s = `<rect width="340" height="238" fill="#f7f8fb"/>`;
+    rows.forEach(([lv, t, ex, you, col], i) => {
+      const y = 12 + i * 56;
+      s += `<rect x="10" y="${y}" width="320" height="48" rx="10" fill="#fff" stroke="#e1e4ea"/>` +
+        `<rect x="10" y="${y}" width="58" height="48" rx="10" fill="${col}"/><rect x="58" y="${y}" width="10" height="48" fill="${col}"/>` +
+        `<text x="39" y="${y + 22}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Stufe</text><text x="39" y="${y + 38}" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${lv}</text>` +
+        `<text x="78" y="${y + 16}" font-size="12" font-weight="800" fill="${C.text}">${t}</text><text x="78" y="${y + 30}" font-size="10" fill="#555">${ex}</text>` +
+        `<text x="78" y="${y + 43}" font-size="10" font-weight="700" fill="${col}">→ ${you}</text>`;
+    });
+    return svg('0 0 340 238', s, 'Stufen der Fahrautomatisierung.');
+  };
+
   window.Diagrams = D;
   window.dgm = (name, caption) => D[name] ? `<figure class="diagram">${D[name]()}${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>` : '';
 })();

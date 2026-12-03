@@ -30,7 +30,7 @@
   // Symbole und Farben für Kapitel und Signalgruppen
   const CAT_IC = { ausweis: ['id-card', 'blue'], grund: ['compass', 'violet'], tempo: ['gauge', 'amber'], vortritt: ['split', 'red'],
     signale: ['traffic-cone', 'amber'], ueberholen: ['arrow-left-right', 'blue'], parkieren: ['circle-parking', 'blue'], autobahn: ['route', 'green'],
-    alkohol: ['wine', 'violet'], licht: ['snowflake', 'blue'], fahrzeug: ['car', 'green'], partner: ['bike', 'green'], unfall: ['siren', 'red'], massnahmen: ['scale', 'violet'] };
+    alkohol: ['wine', 'violet'], licht: ['snowflake', 'blue'], fahrzeug: ['car', 'green'], technik: ['zap', 'violet'], partner: ['bike', 'green'], unfall: ['siren', 'red'], massnahmen: ['scale', 'violet'] };
   const GRP_IC = { '1': ['triangle-alert', 'red'], '2': ['ban', 'red'], '3': ['triangle', 'amber'], '4': ['info', 'blue'], '5': ['square-plus', 'violet'], '6': ['route', 'green'], '7': ['construction', 'amber'] };
   const chip = (ic, tone, size) => `<span class="ic-chip t-${tone} ${size || ''}">${icon(ic)}</span>`;
   const catChip = (id, size) => { const x = CAT_IC[id] || ['book-open', 'red']; return chip(x[0], x[1], size); };
